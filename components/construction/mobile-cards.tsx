@@ -2,8 +2,15 @@
 import {useCallback,useEffect,useRef,useState,type ReactNode} from 'react';
 import type {Lang} from '@/lib/public-api';
 
+type MobileCardsProps={children:ReactNode;count:number;label:string;lang:Lang;autoAdvance?:boolean};
+
+/** A language change starts a fresh track, including its scroll and active dot. */
+export default function MobileCards(props:MobileCardsProps){
+ return <MobileCardTrack key={props.lang} {...props}/>;
+}
+
 /** Progressive enhancement: desktop grids and server-rendered links stay intact. */
-export default function MobileCards({children,count,label,lang,autoAdvance=true}:{children:ReactNode;count:number;label:string;lang:Lang;autoAdvance?:boolean}){
+function MobileCardTrack({children,count,label,lang,autoAdvance=true}:MobileCardsProps){
  const content=useRef<HTMLDivElement>(null),current=useRef(0);
  const [active,setActive]=useState(0);
  const pausedUntil=useRef(0),hovered=useRef(false);
@@ -46,7 +53,7 @@ export default function MobileCards({children,count,label,lang,autoAdvance=true}
   return()=>{window.clearInterval(timer);observer.disconnect()};
  },[autoAdvance,count,move]);
 
- return <div className="la-mobile-cards" role="group" aria-label={label} onPointerEnter={event=>{if(event.pointerType==='mouse')hovered.current=true}} onPointerLeave={()=>{hovered.current=false}} data-count={count} data-mobile-autoplay={autoAdvance?'true':'false'}>
+ return <div className="la-mobile-cards" dir={en?'ltr':'rtl'} role="group" aria-label={label} onPointerEnter={event=>{if(event.pointerType==='mouse')hovered.current=true}} onPointerLeave={()=>{hovered.current=false}} data-count={count} data-mobile-autoplay={autoAdvance?'true':'false'}>
   <div className="la-mobile-card-content" ref={content} onPointerDownCapture={pause} onWheelCapture={pause} onFocusCapture={pause} onKeyDown={event=>{
    if(!window.matchMedia('(max-width:760px)').matches||!['ArrowLeft','ArrowRight'].includes(event.key))return;
    event.preventDefault();pause();const next=en?event.key==='ArrowRight':event.key==='ArrowLeft';move(Math.max(0,Math.min(count-1,current.current+(next?1:-1))));
