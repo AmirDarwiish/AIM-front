@@ -1,4 +1,5 @@
 'use client';
+import SiteImage from './site-image';
 
 import Link from 'next/link';
 import { captureLeadSource } from '@/lib/lead-attribution';
@@ -61,7 +62,7 @@ export default function Header({ lang, logoUrl }: { lang: Lang; logoUrl?: string
   return (
     <><header className={`la-header ${scrolled ? 'is-scrolled' : ''} ${open ? 'is-menu-open' : ''}`}>
       <Link className="la-brand" href={`/?lang=${lang}`} aria-label="LA Construction">
-        <img src={logoUrl || '/assets/la-mark.svg'} alt="" width="54" height="60" />
+        <SiteImage fallbackKind="brand" sizes="54px" loading="eager" src={logoUrl || '/assets/la-mark.svg'} alt="" width="54" height="60" />
         <span><b>LA</b> CONSTRUCTION</span>
       </Link>
       <nav

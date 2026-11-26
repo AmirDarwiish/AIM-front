@@ -1,3 +1,4 @@
+import SiteImage from '@/components/construction/site-image';
 import Link from 'next/link';
 import { ArrowDownRight, ArrowUpRight, Play, ArrowDown } from 'lucide-react';
 import Header from '@/components/construction/header';
@@ -72,7 +73,7 @@ export default async function Showcase({
       <Header lang={lang} />
       <main id="main">
         <section className="la-showcase-hero" aria-labelledby="showcase-heading">
-          <img
+          <SiteImage sizes="100vw"
             src={photography.villa}
             alt={en ? 'Contemporary villa architecture — reference photography' : 'فيلا معاصرة — صورة معمارية مرجعية'}
             width={1920} height={1280} fetchPriority="high"
@@ -132,7 +133,7 @@ export default async function Showcase({
               {projects.map((project,index)=>(
                 <article className="la-showcase-project" id={project.slug} key={project.slug}>
                   <div className="la-showcase-photo">
-                    <img src={project.cover} alt={t(project.title)} width={1400} height={1100} loading="lazy" decoding="async"/>
+                    <SiteImage sizes="(max-width:760px) 100vw, 66vw" src={project.cover} alt={t(project.title)} width={1400} height={1100} loading="lazy" decoding="async"/>
                     <span className="la-showcase-photo-number">{String(index+1).padStart(2,'0')}</span>
                   </div>
                   <div className="la-showcase-project-meta"><span>{t(project.category)}</span><span>LA / 0{index+1}</span></div>
@@ -140,7 +141,7 @@ export default async function Showcase({
                   <p>{t(project.description)}</p>
                   <details className="la-showcase-details">
                     <summary>{en?'View another angle':'شاهد زاوية تانية'} <ArrowUpRight size={17}/></summary>
-                    <img src={project.detail} alt={t(project.title)} width={1200} height={900} loading="lazy"/>
+                    <SiteImage sizes="(max-width:760px) 100vw, 33vw" src={project.detail} alt={t(project.title)} width={1200} height={900} loading="lazy"/>
                     <p>{en?'Reference photography, not a completed LA Construction project.':'صورة مرجعية للمعاينة، مش من المشاريع المنفذة للشركة.'}</p>
                   </details>
                   <span className="la-showcase-credit">{en?'Photography':'التصوير'}: {project.credit} / Pexels</span>

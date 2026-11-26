@@ -1,14 +1,17 @@
 import type { NextConfig } from "next";
+import {IMAGE_CONFIG} from "./lib/image-config";
 
 const nextConfig: NextConfig = {
   outputFileTracingIncludes: {
     "/portfolio/download": ["./public/documents/LA-Construction-Portfolio.pdf"],
   },
   images: {
-    remotePatterns: [{ protocol: 'https', hostname: 'aim.runasp.net', pathname: '/uploads/**', search: '' }],
-    deviceSizes: [480, 768, 1024, 1440, 1920],
-    imageSizes: [240, 384],
-    minimumCacheTTL: 86400,
+    remotePatterns: IMAGE_CONFIG.remotePatterns,
+    deviceSizes: IMAGE_CONFIG.deviceSizes,
+    imageSizes: IMAGE_CONFIG.imageSizes,
+    qualities: IMAGE_CONFIG.qualities,
+    formats: ['image/webp'],
+    minimumCacheTTL: IMAGE_CONFIG.minimumCacheTTL,
   },
   async headers() {
     return [{source:'/fonts/:path*',headers:[{key:'Cache-Control',value:'public, max-age=31536000, immutable'}]}];

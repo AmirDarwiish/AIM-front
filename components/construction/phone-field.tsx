@@ -1,4 +1,5 @@
 'use client';
+import SiteImage from './site-image';
 import {useId,useState} from 'react';
 import {ChevronDown} from 'lucide-react';
 import {phoneCountries,splitInternationalPhone} from '@/lib/phone-number';
@@ -12,7 +13,7 @@ export default function PhoneField({lang}:{lang:Lang}){
     <label htmlFor={id}>{en?'Phone number *':'رقم الهاتف *'}</label>
     <div className="la-phone-control" dir="ltr">
       <div className="la-phone-country">
-        <img src={`/assets/flags/${country.id}.svg`} width="24" height="18" alt=""/>
+        <SiteImage sizes="24px" fallbackKind="brand" src={`/assets/flags/${country.id}.svg`} width="24" height="18" alt=""/>
         <span aria-hidden="true">+{country.dial}</span><ChevronDown size={14} aria-hidden="true"/>
         <select name="phoneCountry" aria-label={en?'Country and calling code':'الدولة وكود الاتصال'} value={countryId} onChange={e=>setCountryId(e.target.value)}>
           {phoneCountries.map(c=><option key={c.id} value={c.id}>{en?c.en:c.ar} (+{c.dial})</option>)}

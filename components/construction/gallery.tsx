@@ -1,4 +1,5 @@
 'use client';
+import {IMAGE_CONFIG} from '@/lib/image-config';
 import SiteImage from './site-image';
 import { useEffect, useRef, useState } from 'react';
 import { X, Play, ArrowLeft, ArrowRight, ZoomIn } from 'lucide-react';
@@ -8,7 +9,7 @@ import type { Lang } from '@/lib/public-api';
 export function Video({url,poster,caption,lang,startOpen=false}:{url:string;poster?:string;caption:string;lang:Lang;startOpen?:boolean}){
  const [playing,setPlaying]=useState(startOpen);const source=videoSource(url);
  if(!source)return <p>{lang==='en'?'Video unavailable':'الفيديو غير متاح'}</p>;
- return <div className="la-video">{!playing?<button onClick={()=>setPlaying(true)} aria-label={`${lang==='en'?'Play':'تشغيل'} ${caption}`}>{imageUrl(poster)&&<img src={imageUrl(poster)} alt="" loading="lazy"/>}<span><Play size={28}/>{lang==='en'?'Watch video':'مشاهدة الفيديو'}</span></button>:source.type==='embed'?<iframe src={source.url} title={caption} allow="fullscreen; picture-in-picture; encrypted-media" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>:<video src={source.url} poster={imageUrl(poster)} controls playsInline preload="metadata"><track kind="captions"/>{lang==='en'?'Your browser cannot play this video.':'المتصفح لا يدعم الفيديو.'}</video>}</div>;
+ return <div className="la-video">{!playing?<button onClick={()=>setPlaying(true)} aria-label={`${lang==='en'?'Play':'تشغيل'} ${caption}`}>{imageUrl(poster)&&<SiteImage src={imageUrl(poster)!} alt="" width={1200} height={675} sizes="(max-width:760px) 100vw, 70vw" loading="lazy"/>}<span><Play size={28}/>{lang==='en'?'Watch video':'مشاهدة الفيديو'}</span></button>:source.type==='embed'?<iframe src={source.url} title={caption} allow="fullscreen; picture-in-picture; encrypted-media" allowFullScreen referrerPolicy="strict-origin-when-cross-origin"/>:<video src={source.url} poster={imageUrl(poster)} controls playsInline preload="metadata"><track kind="captions"/>{lang==='en'?'Your browser cannot play this video.':'المتصفح لا يدعم الفيديو.'}</video>}</div>;
 }
 type Assets=NonNullable<Project['assets']>;
 export default function Gallery({assets,previewAssets=assets,lang,cover=false,inline=false,showCaptions=true}:{assets:Assets;previewAssets?:Assets;lang:Lang;cover?:boolean;inline?:boolean;showCaptions?:boolean}){
@@ -26,7 +27,7 @@ export default function Gallery({assets,previewAssets=assets,lang,cover=false,in
  </div><dialog ref={dialog} className="la-lightbox" dir={en?'ltr':'rtl'} aria-label={en?'Project photographs':'صور المشروع'} onCancel={()=>setSelected(null)} onClose={()=>setSelected(null)} onClick={event=>{if(event.target===event.currentTarget)setSelected(null)}} onKeyDown={event=>{const delta=galleryKeyStep(event.key,lang);if(delta&&images.length>1){event.preventDefault();event.stopPropagation();move(delta)}}}>
   <button type="button" className="la-lightbox-close" aria-label={en?'Close':'إغلاق'} onClick={()=>setSelected(null)}><X aria-hidden="true"/></button>
   {current&&<><div className="la-lightbox-stage" onTouchStart={event=>{const p=event.touches[0];touch.current=p?{x:p.clientX,y:p.clientY}:null}} onTouchEnd={event=>{const start=touch.current,p=event.changedTouches[0];touch.current=null;if(start&&p){const delta=gallerySwipeStep(p.clientX-start.x,p.clientY-start.y,lang);if(delta)move(delta)}}}>
-   <img key={current.url} src={imageUrl(current.url)} alt={current.caption||(en?'Project photograph':'صورة المشروع')} decoding="async"/>
+   <SiteImage key={current.url} src={imageUrl(current.url)!} alt={current.caption||(en?'Project photograph':'صورة المشروع')} width={1600} height={1200} sizes="100vw" quality={IMAGE_CONFIG.previewQuality} loading="eager" decoding="async"/>
    {images.length>1&&<><button type="button" className="la-lightbox-prev" aria-label={en?'Previous image':'الصورة السابقة'} onClick={()=>move(-1)}>{en?<ArrowLeft aria-hidden="true"/>:<ArrowRight aria-hidden="true"/>}</button><button type="button" className="la-lightbox-next" aria-label={en?'Next image':'الصورة التالية'} onClick={()=>move(1)}>{en?<ArrowRight aria-hidden="true"/>:<ArrowLeft aria-hidden="true"/>}</button></>}
   </div><div className="la-lightbox-info" aria-live="polite" aria-atomic="true"><p>{current.caption}</p><bdi dir="ltr">{(selected??0)+1} / {images.length}</bdi></div></>}
  </dialog></>;

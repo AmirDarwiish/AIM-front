@@ -1,3 +1,4 @@
+import SiteImage from './site-image';
 import Link from 'next/link';
 import {ArrowUpRight} from 'lucide-react';
 import {siteData} from '@/lib/construction-server';
@@ -12,7 +13,7 @@ export default async function Footer({lang,showProjectLink=true}:{lang:Lang;show
  return <footer className="la-corporate-footer la-footer-modern">
   <div className="la-wrap">
    <div className="la-footer-heading">
-    <div className="la-footer-identity"><Link href={`/?lang=${lang}`} className="la-brand"><img src={imageUrl(home?.logoUrl)||'/assets/la-mark.svg'} alt="" width="48" height="54"/><span><b>LA</b> CONSTRUCTION</span></Link>{content?.title&&<h2>{content.title}</h2>}{content?.description&&<p>{content.description}</p>}</div>
+    <div className="la-footer-identity"><Link href={`/?lang=${lang}`} className="la-brand"><SiteImage fallbackKind="brand" sizes="48px" src={imageUrl(home?.logoUrl)||'/assets/la-mark.svg'} alt="" width="48" height="54"/><span><b>LA</b> CONSTRUCTION</span></Link>{content?.title&&<h2>{content.title}</h2>}{content?.description&&<p>{content.description}</p>}</div>
     {showProjectLink&&<Link className="la-footer-project" href={`/contact?lang=${lang}`}><span>{en?'Discuss your project':'ناقش مشروعك'}</span><span className="la-footer-project-icon" aria-hidden="true"><ArrowUpRight size={30}/></span></Link>}
    </div>
    <div className={`la-footer-directory ${hasContact?'has-contact':''}`}>
