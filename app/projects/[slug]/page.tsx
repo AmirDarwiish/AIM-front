@@ -1,3 +1,4 @@
+import { withArchivePhotos } from '@/lib/project-archive';
 import { seo } from '@/lib/seo';
 import { publicData } from '@/lib/construction-server';
 import Link from 'next/link';
@@ -13,7 +14,7 @@ import {siteData} from '@/lib/construction-server';
 import {servicesForProject} from '@/lib/portfolio-content';
 import {serviceItems} from '@/lib/corporate-content';
 export const dynamic='force-dynamic';
-const getProject=cache((slug:string,lang:string)=>publicData<Project>(`projects/${encodeURIComponent(slug)}?lang=${lang}`));
+const getProject=cache(async(slug:string,lang:string)=>withArchivePhotos(await publicData<Project>(`projects/${encodeURIComponent(slug)}?lang=${lang}`),lang));
 type Props={params:Promise<{slug:string}>;searchParams:Promise<{lang?:string}>};
 export async function generateMetadata({params,searchParams}:Props){const lang=language((await searchParams).lang),slug=(await params).slug;try{const p=await getProject(slug,lang);return seo(`/projects/${encodeURIComponent(slug)}`,lang,`${p.title} | LA Construction`,p.summary||p.description?.slice(0,160)||p.title,imageUrl(p.coverUrl));}catch{return {title:'Project | LA Construction',robots:{index:false}}}}
 

@@ -71,3 +71,22 @@ The persistent media library replaces the session-only upload list. It supports 
 Backend requirements: GET /api/admin/media with page/pageSize/type/search; POST /api/admin/media/external; Media.ExternalUrl and the showcase seed migration. Publish the backend before deploying this frontend so the new media operations are available. Seeded projects are clearly labelled design studies with reference imagery, not completed company commissions. No live administrator login was used.
 
 Checks: TypeScript, production Next webpack build, dashboard proxy/authorization integration and public CMS/contact/project integration suites. Browser/device visual QA remains to be completed against the deployed version.
+
+## Complete supplied photo archive
+
+The five published projects contain all 174 source photographs: Al-Amir 124,
+Purity 15, AP 12, M 4 and MEP 19. The original 61 images and covers remain in
+CMS; the remaining 113 are optimized WebP files under
+`public/assets/project-archive`, listed with source filenames and SHA-256 hashes
+in `lib/project-archive.json`. Purity 4 was converted from DNG.
+
+Project detail pages append these images after the current CMS gallery using
+`withArchivePhotos`. Unknown or unpublished projects are not made public by
+this helper. These supplementary files are managed in the repository, not in
+the CMS media library. This avoids changing the deployed API's 60-item project
+limit. If migrating them to CMS later, remove their manifest entries in the
+same release to avoid showing duplicates. All images use the existing shared
+image component, responsive optimization, lazy loading and preview controls.
+
+Run `node tests/project-archive.test.mjs` to verify source hashes, all five
+album totals, language captions and idempotent merging.
