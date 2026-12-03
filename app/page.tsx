@@ -5,7 +5,7 @@ import StructuredData from '@/components/construction/structured-data';
 import GuideLinks from '@/components/construction/guide-links';
 import { homeData, siteData } from '@/lib/construction-server';
 import Link from 'next/link';
-import ArchitecturalModel from '@/components/construction/architectural-model';
+import ProjectPhotoScene from '@/components/construction/project-photo-scene';
 import { imageUrl, language } from '@/lib/construction';
 import { section } from '@/lib/corporate-content';
 import Header from '@/components/construction/header';
@@ -25,6 +25,10 @@ export default async function Home({searchParams}:{searchParams:Promise<{lang?:s
  <p>{en?'From the first drawing to the final detail. Construction and finishing with engineering oversight at every step.':'من أول خط في الرسم لآخر تفصيلة في التنفيذ. مقاولات وتشطيبات بإشراف هندسي في كل خطوة.'}</p>
  <div className="la-hero-actions"><Link className="la-button" href={`/projects?lang=${lang}`}>{en?'Explore our work':'استكشف أعمالنا'}</Link><PortfolioLink lang={lang} hero/></div>
  </div></div>
- <div className="la-hero-studio"><ArchitecturalModel en={en}/><figure className="la-hero-site-photo"><SiteImage src={photo} alt={en?'Actual aerial photograph of the Purity construction site':'صورة جوية حقيقية من موقع مشروع بيورتي أثناء التنفيذ'} sizes="(max-width:900px) 155px, 220px" width={1647} height={662} loading="eager" fetchPriority="high"/><figcaption>{en?'From our sites':'من مواقعنا'}</figcaption></figure></div>
+ <div className="la-hero-studio"><ProjectPhotoScene>
+ <Link href={`/projects/al-amir?lang=${lang}`} className="la-photo-plane la-photo-plane-back" aria-label={en?'Explore Al Amir construction project':'شاهد مشروع الأمير'}><SiteImage src="/assets/project-archive/al-amir-10.webp" alt={en?'Actual concrete structure at the Al Amir construction site':'الهيكل الخرساني الفعلي بموقع مشروع الأمير'} sizes="(max-width:900px) 38vw, 310px" width={1000} height={750} loading="eager"/></Link>
+ <Link href={`/projects/purity?lang=${lang}`} className="la-photo-plane la-photo-plane-main" aria-label={en?'Explore Purity construction project':'شاهد مشروع بيورتي'}><SiteImage src={photo} alt={en?'Actual aerial photograph of the Purity construction site':'صورة جوية حقيقية من موقع مشروع بيورتي أثناء التنفيذ'} sizes="(max-width:900px) 86vw, 580px" width={1647} height={662} loading="eager" fetchPriority="high"/><span className="la-photo-project-name">{en?'Purity project':'مشروع بيورتي'}</span></Link>
+ <Link href={`/projects/purity?lang=${lang}`} className="la-photo-plane la-photo-plane-detail" aria-label={en?'View construction stages of Purity project':'شاهد مراحل تنفيذ مشروع بيورتي'}><SiteImage src="/assets/project-archive/purity-4.webp" alt={en?'Actual overhead photograph documenting the foundation works at Purity':'صورة علوية حقيقية توثّق أعمال الأساسات في مشروع بيورتي'} sizes="(max-width:900px) 36vw, 230px" width={1000} height={750} loading="eager"/></Link>
+ </ProjectPhotoScene></div>
  </div></section>}<StructuredData home={home} lang={lang}/><div id="la-home-content">{sections.map(s=><HomeSection key={s.id} content={s} lang={lang} projects={projects}/>)}</div><GuideLinks lang={lang}/></>}</main><Footer lang={lang}/></div>;
 }
