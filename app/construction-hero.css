@@ -14,7 +14,7 @@
  --la-photo-shadow:0 24px 44px -24px #14291d4d,0 5px 14px -8px #14291d24;
  --la-photo-shine:linear-gradient(130deg,#ffffff10,transparent 38%);
  --la-photo-radius:9px;
- --la-photo-float-duration:9s;
+ --la-photo-float-duration:4.2s;
 
 }
 .la-site .la-hero.la-hero-dimensional{display:block;min-height:0;padding:26px var(--la-gutter) 34px;background:var(--la-hero-paper);color:var(--la-ink);isolation:isolate}
@@ -46,21 +46,18 @@
 .la-photo-reveal,.la-photo-layers{position:absolute;inset:0;transform-style:preserve-3d}
 .la-project-photo-scene[data-revealed=true] .la-photo-reveal{animation:la-photo-arrive 1.1s cubic-bezier(.16,1,.3,1) both}
 .la-photo-layers{transform:translateY(var(--la-photo-scroll));transition:transform .65s cubic-bezier(.2,.7,.2,1)}
-.la-site .la-hero-dimensional .la-photo-plane{display:block;position:absolute;padding:0;border:0;border-radius:var(--la-photo-radius);background:var(--la-photo-frame);box-shadow:var(--la-photo-shadow);transform-style:preserve-3d;transition:transform .85s cubic-bezier(.16,1,.3,1),box-shadow .6s;outline-offset:6px;animation:la-photo-drift var(--la-photo-float-duration) ease-in-out infinite;animation-play-state:paused}
-.la-project-photo-scene[data-revealed=true] .la-photo-plane{animation-name:la-photo-drift,la-plane-reveal;animation-duration:var(--la-photo-float-duration),.85s;animation-timing-function:ease-in-out,cubic-bezier(.16,1,.3,1);animation-iteration-count:infinite,1;animation-fill-mode:none,both;animation-delay:var(--la-float-phase),var(--la-entry-delay)}
+.la-site .la-hero-dimensional .la-photo-plane{display:block;position:absolute;padding:0;border:0;border-radius:var(--la-photo-radius);background:var(--la-photo-frame);box-shadow:var(--la-photo-shadow);transform-style:preserve-3d;transition:transform .85s cubic-bezier(.16,1,.3,1),box-shadow .6s;outline-offset:6px;animation:la-photo-drift var(--la-photo-float-duration) ease-in-out 1;animation-play-state:paused}
+.la-project-photo-scene[data-revealed=true] .la-photo-plane{animation-name:la-photo-drift,la-plane-reveal;animation-duration:var(--la-photo-float-duration),.85s;animation-timing-function:ease-in-out,cubic-bezier(.16,1,.3,1);animation-iteration-count:1,1;animation-fill-mode:none,both;animation-delay:var(--la-float-phase),var(--la-entry-delay)}
 .la-project-photo-scene[data-motion=running] .la-photo-plane{animation-play-state:running}
 .la-project-photo-scene:has(.la-photo-plane:focus-visible) .la-photo-plane{animation-play-state:paused}
 .la-project-photo-scene[data-motion=paused] .la-photo-layers{transition:none}
 .la-photo-plane::before{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--la-photo-frame),0 0 0 1px var(--la-photo-edge);pointer-events:none;z-index:2}
 .la-photo-plane::after{content:'';position:absolute;inset:0;border-radius:inherit;background:var(--la-photo-shine);pointer-events:none}
 .la-site .la-hero-dimensional .la-photo-plane img{display:block;position:static;width:100%;height:100%;object-fit:cover;border-radius:inherit}
-.la-site .la-hero-dimensional .la-photo-plane-main{left:6%;top:24%;width:88%;height:56%;z-index:2;--la-drift-y:-5px;--la-drift-x:1px;--la-float-phase:-2s;--la-entry-delay:.1s;transform:rotateX(calc(2deg + var(--la-photo-turn-x))) rotateY(calc(-4deg + var(--la-photo-turn-y))) rotateZ(-1.5deg) translateZ(22px)}
+.la-site .la-hero-dimensional .la-photo-plane-main{left:6%;top:24%;width:88%;height:56%;z-index:2;--la-drift-y:-5px;--la-drift-x:1px;--la-float-phase:.1s;--la-entry-delay:.1s;transform:rotateX(calc(2deg + var(--la-photo-turn-x))) rotateY(calc(-4deg + var(--la-photo-turn-y))) rotateZ(-1.5deg) translateZ(22px)}
 .la-site .la-hero-dimensional .la-photo-plane-main img{object-position:50% 50%}
-.la-site .la-hero-dimensional .la-photo-plane-back{right:1%;top:4%;width:51%;height:52%;z-index:1;--la-drift-y:6px;--la-drift-x:-2px;--la-float-phase:-5s;--la-entry-delay:0s;transform:rotateX(calc(2deg + var(--la-photo-turn-x))) rotateY(calc(-7deg + var(--la-photo-turn-y))) rotateZ(4deg) translateZ(-22px)}
-.la-site .la-hero-dimensional .la-photo-plane-detail{left:0;bottom:1%;width:39%;height:34%;z-index:3;--la-drift-y:-7px;--la-drift-x:2px;--la-float-phase:-7s;--la-entry-delay:.22s;transform:rotateX(calc(3deg + var(--la-photo-turn-x))) rotateY(calc(5deg + var(--la-photo-turn-y))) rotateZ(2deg) translateZ(38px)}
-.la-site .la-hero-dimensional .la-photo-motion-toggle{position:absolute;bottom:4px;right:2px;display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid var(--la-hero-rule);border-radius:50%;background:#ffffffad;color:var(--la-hero-detail);box-shadow:0 3px 10px #2033260a;cursor:pointer;z-index:5;transition:background .2s}
-.la-site .la-hero-dimensional .la-photo-motion-toggle:hover{background:#fff}
-.la-site .la-hero-dimensional .la-photo-motion-toggle:focus-visible{outline:2px solid var(--la-hero-detail);outline-offset:3px}
+.la-site .la-hero-dimensional .la-photo-plane-back{right:1%;top:4%;width:51%;height:52%;z-index:1;--la-drift-y:6px;--la-drift-x:-2px;--la-float-phase:0s;--la-entry-delay:0s;transform:rotateX(calc(2deg + var(--la-photo-turn-x))) rotateY(calc(-7deg + var(--la-photo-turn-y))) rotateZ(4deg) translateZ(-22px)}
+.la-site .la-hero-dimensional .la-photo-plane-detail{left:0;bottom:1%;width:39%;height:34%;z-index:3;--la-drift-y:-7px;--la-drift-x:2px;--la-float-phase:.22s;--la-entry-delay:.22s;transform:rotateX(calc(3deg + var(--la-photo-turn-x))) rotateY(calc(5deg + var(--la-photo-turn-y))) rotateZ(2deg) translateZ(38px)}
 @keyframes la-plane-reveal{from{opacity:0;scale:.975}to{opacity:1;scale:1}}
 @keyframes la-photo-arrive{from{opacity:0;transform:translate3d(0,20px,0) scale(.975)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 @keyframes la-photo-drift{0%,100%{translate:0 0}50%{translate:var(--la-drift-x) var(--la-drift-y)}}
@@ -93,6 +90,5 @@
  .la-site .la-hero-dimensional .la-photo-plane,.la-site .la-hero-dimensional .la-hero-actions .la-button,.la-photo-layers{transition:none}
  .la-project-photo-scene[data-revealed=true] .la-photo-reveal,.la-site .la-hero-dimensional .la-photo-plane{animation:none}
  .la-photo-layers{transform:none}
- .la-site .la-hero-dimensional .la-photo-motion-toggle{display:none}
  .la-site .la-hero-dimensional .la-hero-actions .la-button:hover{transform:none}
 }
