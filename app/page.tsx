@@ -21,8 +21,8 @@ export default async function Home({searchParams}:{searchParams:Promise<{lang?:s
  const photo='/assets/hero-drone.webp';const title=slide?.title||hero?.title;
  return <div className="la-site" dir={en?'ltr':'rtl'} lang={lang}><a className="la-skip" href="#main">{en?'Skip to content':'انتقل للمحتوى'}</a><Header lang={lang} logoUrl={imageUrl(home?.logoUrl)}/><main id="main">{!home?<Unavailable lang={lang}/>:<>{hero&&hero.showOnHome!==false&&title&&<section className="la-hero la-hero-dimensional"><div className="la-hero-composition">
  <div className="la-hero-copy"><div className="la-hero-text">
- <h1><span>{en?'Built with precision.':'نبني بإتقان.'}</span><span>{en?'Made to last.':'لنترك أثرًا.'}</span></h1>
- <p>{en?'From the first drawing to the final detail. Construction and finishing with engineering oversight at every step.':'من أول خط في الرسم لآخر تفصيلة في التنفيذ. مقاولات وتشطيبات بإشراف هندسي في كل خطوة.'}</p>
+ <h1><span>{en?'Built with precision.':'نبني بإتقان.'}</span>{' '}<span>{en?'Made to last.':'لنترك أثرًا.'}</span></h1>
+ <p>{en?'From the first drawing to the final detail. Construction and finishing with engineering oversight at every step.':'مقاولات وتشطيبات بإشراف هندسي، من أول رسمة لآخر تفصيلة.'}</p>
  <div className="la-hero-actions"><Link className="la-button" href={`/projects?lang=${lang}`}>{en?'Explore our work':'استكشف أعمالنا'}</Link><PortfolioLink lang={lang} hero/></div>
  </div></div>
  <div className="la-hero-studio"><ProjectPhotoScene>
