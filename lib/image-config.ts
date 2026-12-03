@@ -6,7 +6,8 @@ const svgData=(svg:string)=>`data:image/svg+xml;charset=utf-8,${encodeURICompone
 export const IMAGE_CONFIG={
  quality:82,
  previewQuality:90,
- qualities:[75,82,90],
+ heroQuality:100,
+ qualities:[75,82,90,100],
  deviceSizes:[360,480,640,768,1024,1280,1600,1920],
  imageSizes:[24,32,48,64,96,128,180,240,384],
  minimumCacheTTL:86400,
