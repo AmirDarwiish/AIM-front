@@ -15,8 +15,9 @@ export function responsiveImageProps(props:ImageProps){
 export default function SiteImage(props:SiteImageProps){
  return <RecoverableImage key={`${sourceKey(props.src)}|${props.mobileSrc||''}|${props.fallbackKind||'photo'}`} {...props}/>;
 }
-function RecoverableImage({mobileSrc,asPicture=false,fallbackKind='photo',onError,style,...props}:SiteImageProps){
+function RecoverableImage({mobileSrc,asPicture=false,fallbackKind='photo',onError,onLoad,style,...props}:SiteImageProps){
  const [attempt,setAttempt]=useState<ImageAttempt>('optimized');
+ const [loaded,setLoaded]=useState(false);
  const failed=attempt==='fallback';
  const fallback=fallbackKind==='brand'?IMAGE_CONFIG.brandFallbackSrc:IMAGE_CONFIG.fallbackSrc;
  const image=<Image {...props}
@@ -28,6 +29,8 @@ function RecoverableImage({mobileSrc,asPicture=false,fallbackKind='photo',onErro
   loading={props.loading??(props.preload||props.priority?undefined:props.fetchPriority==='high'?'eager':'lazy')}
   decoding={props.decoding??'async'}
   data-image-state={attempt}
+  data-image-loading={!loaded}
+  onLoad={event=>{setLoaded(true);onLoad?.(event)}}
   style={failed?{...style,objectFit:'contain',backgroundColor:fallbackKind==='brand'?'transparent':IMAGE_CONFIG.colors.paper}:style}
   onError={event=>{
    const failedSrc=event.currentTarget.currentSrc||event.currentTarget.src;
