@@ -13,7 +13,8 @@
 .la-site .la-header{gap:20px;border-bottom:1px solid #cbd7ce80;box-shadow:0 4px 20px -12px #203b3426}
 .la-site .la-header.is-scrolled{box-shadow:0 10px 30px -18px #203b3440}
 .la-site .la-nav a{padding:9px 12px;border:1px solid transparent;border-radius:9px;transition:background 160ms ease,color 160ms ease}
-.la-site .la-nav a:hover,.la-site .la-nav a[aria-current=page]{background:var(--la-nav-fill);border-color:#cad7cc80;color:var(--la-ink);box-shadow:inset 0 1px 0 #ffffffb3}
+.la-site .la-nav a[aria-current=page]{background:var(--la-nav-fill);border-color:var(--la-nav-state-border);color:var(--la-ink);box-shadow:var(--la-nav-state-shadow)}
+@media(hover:hover) and (pointer:fine){.la-site .la-nav a:hover{background:var(--la-nav-fill);border-color:var(--la-nav-state-border);color:var(--la-ink);box-shadow:var(--la-nav-state-shadow)}}
 .la-site .la-header .la-nav{gap:4px}
 .la-site .la-contact-link{white-space:nowrap}
 .la-site :is(.la-menu,.la-language){min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
