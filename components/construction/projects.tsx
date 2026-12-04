@@ -17,7 +17,7 @@ export default function Projects({
   return (
     <div className={`la-project-grid ${featured ? 'la-featured-grid' : ''}`} data-count={items.length}>
       {items.map((project) => {
-        const cover = imageUrl(project.coverUrl);
+        const cover = imageUrl(featured&&project.slug==='purity'?'/assets/home/drone-enhanced.webp':project.coverUrl);
         return (
           <Link
             href={`/projects/${encodeURIComponent(project.slug)}?lang=${lang}`}
@@ -47,8 +47,10 @@ export default function Projects({
               {project.year&&<span>{project.year}</span>}
             </div>}
             <h3>{project.title}</h3>
+            {featured&&project.summary&&<span className="la-project-scope-label">{lang==='en'?'Work shown':'نطاق الأعمال المعروض'}</span>}
             {project.summary && <p className="la-project-summary">{project.summary}</p>}
             {project.location && <p>{project.location}</p>}
+            {featured&&<span className="la-project-detail-link">{lang==='en'?'View execution details':'شاهد تفاصيل التنفيذ'}<ArrowUpRight className="la-home-symbol" aria-hidden="true"/></span>}
           </Link>
         );
       })}

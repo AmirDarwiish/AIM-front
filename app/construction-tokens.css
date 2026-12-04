@@ -106,3 +106,32 @@
  --la-service-title-size:var(--la-type-subheading);
  --la-service-title-leading:var(--la-leading-tight);
 } }
+
+/* Shared editorial system. Applied below the completed opening sections. */
+.la-site{
+ --la-editorial-ink:#263b30;
+ --la-editorial-muted:#526356;
+ --la-editorial-rule:var(--la-home-rule);
+ --la-editorial-surface:var(--la-home-canvas);
+ --la-editorial-radius:var(--la-radius-mobile);
+ --la-editorial-heading:var(--la-type-section);
+ --la-editorial-title:var(--la-type-subheading);
+ --la-editorial-copy:var(--la-type-body);
+ --la-editorial-gap:var(--la-space-6);
+ --la-editorial-icon-box:44px;
+ --la-editorial-timeline-column:32px;
+ --la-editorial-process-title:clamp(32px,4vw,52px);
+ --la-editorial-project-ratio:4/3;
+ --la-editorial-drawing-width:300px;
+ --la-editorial-footer-rule:#ffffff26;
+ --la-editorial-reveal-shift:12px;
+ --la-editorial-reveal-duration:600ms;
+}
+@media(max-width:760px){.la-site{
+ --la-editorial-heading:28px;
+ --la-editorial-title:20px;
+ --la-editorial-copy:15px;
+ --la-editorial-gap:var(--la-space-5);
+ --la-editorial-drawing-width:220px;
+ --la-editorial-process-title:34px;
+}}

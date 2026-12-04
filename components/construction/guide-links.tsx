@@ -1,5 +1,14 @@
 import Link from 'next/link';
-import { ArrowUpRight } from 'lucide-react';
-import { guides } from '@/lib/construction-guides';
-import type { Lang } from '@/lib/public-api';
-export default function GuideLinks({lang}:{lang:Lang}){const en=lang==='en';return <section className="la-wrap la-guides-section"><div className="la-section-head"><div><span className="la-eyebrow">{en?'BEFORE YOU BUILD':'قبل ما تبدأ'}</span><h2>{en?'A clearer start for your project.':'قرارات أوضح لمشروعك.'}</h2><p>{en?'Practical guides to scope, quotations and renovation planning.':'أدلة تساعدك تحدد احتياجاتك وتقارن العروض وتجهز للتنفيذ.'}</p></div><Link className="la-text-link" href={`/guides?lang=${lang}`}>{en?'All guides':'كل الأدلة'}<ArrowUpRight size={18}/></Link></div><div className="la-guide-grid">{guides.map((g,i)=><article key={g.slug}><span className="la-eyebrow">0{i+1}</span><h3><Link href={`/guides/${g.slug}?lang=${lang}`}>{g[lang].title}</Link></h3><p>{g[lang].summary}</p><Link className="la-text-link" href={`/guides/${g.slug}?lang=${lang}`}>{en?'Read the guide':'اقرأ الدليل'}<ArrowUpRight size={18}/></Link></article>)}</div></section>;}
+import {ArrowUpRight,Calculator,House,ClipboardList} from 'lucide-react';
+import {guides} from '@/lib/construction-guides';
+import type {Lang} from '@/lib/public-api';
+const previews={
+ 'finishing-cost-checklist':{icon:Calculator,ar:['إزاي تقارن عروض التشطيب؟','راجع الخامات والكميات والاستثناءات قبل مقارنة السعر.'],en:['Compare finishing quotations','Check materials, quantities and exclusions before the price.']},
+ 'renovation-planning':{icon:House,ar:['جهّز المكان قبل التجديد','رتّب الأولويات وحدّد حالة المكان والأعمال المطلوبة.'],en:['Prepare for renovation','Set priorities and review the space before work begins.']},
+ 'turnkey-project-scope':{icon:ClipboardList,ar:['إيه اللي يشمله تسليم مفتاح؟','حدّد التوريد والتنفيذ والتجهيزات في نطاق مكتوب.'],en:['Define a turnkey scope','Clarify supply, installation and fixtures in writing.']},
+} as const;
+export default function GuideLinks({lang}:{lang:Lang}){
+ const en=lang==='en';
+ return <section className="la-wrap la-guides-section"><div className="la-section-head"><div><span className="la-eyebrow">{en?'BEFORE YOU BUILD':'قبل ما تبدأ'}</span><h2>{en?'A clearer start for your project.':'قرارات أوضح لمشروعك.'}</h2><p className="la-section-description">{en?'Three practical guides to prepare your project brief.':'ثلاثة أدلة عملية تساعدك تجهّز احتياجات مشروعك.'}</p></div><Link className="la-text-link" href={`/guides?lang=${lang}`}>{en?'Explore the guides':'استعرض الأدلة'}<ArrowUpRight className="la-home-symbol" aria-hidden="true"/></Link></div>
+ <div className="la-home-guide-list">{guides.map(g=>{const preview=previews[g.slug as keyof typeof previews],Icon=preview?.icon||ClipboardList;return <Link className="la-home-guide-row" key={g.slug} href={`/guides/${g.slug}?lang=${lang}`}><span className="la-home-guide-icon"><Icon className="la-home-symbol" aria-hidden="true"/></span><div><h3>{preview?.[lang][0]||g[lang].title}</h3><p>{preview?.[lang][1]||g[lang].summary}</p></div><ArrowUpRight className="la-home-symbol la-home-link-arrow" aria-hidden="true"/></Link>})}</div></section>;
+}

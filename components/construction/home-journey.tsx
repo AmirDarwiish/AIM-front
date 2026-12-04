@@ -14,30 +14,30 @@ function FrameSection(){return <svg viewBox="0 0 520 360" fill="none" xmlns="htt
 export function HomeProcess({lang}:{lang:Lang}){
  const en=lang==='en';
  const steps=en?[
-  ['Understand the site','Review the space, use and priorities, together with the drawings and site information available.'],
-  ['Define the scope','Review drawings and quantities, agree the work items and clarify materials, exclusions and the programme.'],
-  ['Coordinate execution','Sequence the trades, follow up on site and review each stage before moving to the next.'],
-  ['Review and hand over','Inspect the agreed work, record observations and address them against the contracted scope.'],
+  ['Understand the site','Review the site, your priorities and the available drawings.'],
+  ['Define the scope','Agree the work, materials, exclusions and programme.'],
+  ['Coordinate execution','Coordinate trades and inspect stages before the next begins.'],
+  ['Review and hand over','Inspect the work and address observations within the agreed scope.'],
  ]:[
-  ['نفهم المكان والاحتياج','نراجع طبيعة المكان واستخدامه وأولوياتك، والرسومات والمعلومات المتاحة عن الموقع.'],
-  ['نحدد نطاق الأعمال','نراجع الرسومات والكميات، ونوضح البنود والخامات والاستثناءات والبرنامج المتفق عليه.'],
-  ['ننسّق التنفيذ والمتابعة','نرتّب أعمال التخصصات، ونتابع التنفيذ بالموقع ونراجع المراحل قبل الانتقال لما بعدها.'],
-  ['نراجع ونسلّم','نعاين الأعمال المتفق عليها، ونسجل الملاحظات ونعالجها وفق نطاق التعاقد.'],
+  ['نفهم المكان والاحتياج','نراجع الموقع وأولوياتك والرسومات المتاحة.'],
+  ['نحدد نطاق الأعمال','نوضّح البنود والخامات والاستثناءات والبرنامج المتفق عليه.'],
+  ['ننسّق التنفيذ والمتابعة','ننسّق التخصصات ونراجع كل مرحلة قبل بدء اللي بعدها.'],
+  ['نراجع ونسلّم','نعاين الأعمال ونعالج الملاحظات حسب نطاق التعاقد.'],
  ];
  return <section className="la-home-process" aria-labelledby="la-process-title"><div className="la-wrap">
-  <div className="la-home-process-intro"><span className="la-home-kicker">{en?'A CLEAR METHOD':'منهجية واضحة'}</span><h2 id="la-process-title">{en?'From drawing.':'من الرسمة.'}<br/><em>{en?'To site.':'إلى الموقع.'}</em></h2><p>{en?'A coordinated sequence connects the brief, the drawings and the work on site.':'تسلسل منظم يربط احتياجك بالرسومات، ويربط الرسومات بما يُنفّذ على الأرض.'}</p><figure className="la-home-section-drawing"><FrameSection/><figcaption>{en?'Structure · enclosure · coordination':'هيكل · مبانٍ · تنسيق'}</figcaption></figure></div>
+  <div className="la-home-process-intro"><span className="la-home-kicker">{en?'A CLEAR METHOD':'منهجية واضحة'}</span><h2 id="la-process-title">{en?'From drawing.':'من الرسمة.'}<br/><em>{en?'To site.':'إلى الموقع.'}</em></h2><p>{en?'A coordinated sequence connects the brief, the drawings and the work on site.':'تسلسل منظم يربط احتياجك بالرسومات، ويربط الرسومات بما يُنفّذ على الأرض.'}</p><figure className="la-home-section-drawing"><FrameSection/><figcaption>{en?'Schematic frame section · drawings guide site coordination':'قطاع هيكلي توضيحي · الرسومات أساس تنسيق التنفيذ'}</figcaption></figure></div>
   <ol className="la-home-process-steps">{steps.map(([title,description],index)=><li key={title}><span className="la-home-step" aria-hidden="true">{String(index+1).padStart(2,'0')}</span><div><h3>{title}</h3><p>{description}</p></div></li>)}</ol>
  </div></section>;
 }
 export function HomeStart({lang}:{lang:Lang}){
  const en=lang==='en';const prepare=en?[
-  [Ruler,'The space','Its type, location and approximate area.'],
-  [Layers3,'The work','Construction, finishing, renovation or a specific trade.'],
-  [Files,'What is available','Drawings, site photographs or an initial brief.'],
+  [Ruler,'The space','Type, location and approximate area.'],
+  [Layers3,'The work','Construction, finishing or renovation.'],
+  [Files,'What is available','Drawings, photographs or an initial brief.'],
  ] as const:[
-  [Ruler,'المكان','نوع المكان وموقعه ومساحته التقريبية.'],
-  [Layers3,'الأعمال','إنشاءات، تشطيب، تجديد أو تخصص محدد.'],
-  [Files,'المتاح عندك','رسومات، صور للموقع أو تصور مبدئي.'],
+  [Ruler,'المكان','نوع المكان، الموقع، والمساحة التقريبية.'],
+  [Layers3,'الأعمال','إنشاءات، تشطيب، أو تجديد.'],
+  [Files,'المتاح عندك','رسومات أو صور أو فكرة مبدئية.'],
  ] as const;
- return <section className="la-home-start la-wrap" aria-labelledby="la-start-title"><div className="la-home-start-heading"><span className="la-home-kicker"><ClipboardList className="la-home-symbol" aria-hidden="true"/>{en?'YOUR FIRST STEP':'خطوتك الأولى'}</span><h2 id="la-start-title">{en?'Have drawings or site photographs?':'عندك رسومات أو صور للمكان؟'}</h2><p>{en?'Start with a few clear details. We can discuss the available drawings and photographs during follow-up.':'ابدأ بتفاصيل بسيطة وواضحة، ونناقش معاك الرسومات والصور المتاحة أثناء المتابعة.'}</p><Link className="la-button" href={`/contact?lang=${lang}`}>{en?'Discuss your project scope':'ناقش نطاق مشروعك'}</Link></div><div className="la-home-prepare">{prepare.map(([Icon,title,description])=><div key={title}><Icon className="la-home-symbol" aria-hidden="true"/><div><h3>{title}</h3><p>{description}</p></div></div>)}</div></section>;
+ return <section className="la-home-start la-wrap" aria-labelledby="la-start-title"><div className="la-home-start-heading"><span className="la-home-kicker"><ClipboardList className="la-home-symbol" aria-hidden="true"/>{en?'YOUR FIRST STEP':'خطوتك الأولى'}</span><h2 id="la-start-title">{en?'Have drawings or site photographs?':'عندك رسومات أو صور للمكان؟'}</h2><p>{en?'Prepare these details. We will discuss the available drawings and photographs during follow-up.':'جهّز التفاصيل دي، ونناقش الرسومات والصور معاك أثناء المتابعة.'}</p></div><div className="la-home-prepare">{prepare.map(([Icon,title,description])=><div key={title}><Icon className="la-home-symbol" aria-hidden="true"/><div><h3>{title}</h3><p>{description}</p></div></div>)}</div><Link className="la-button la-home-start-action" href={`/contact?lang=${lang}`}>{en?'Discuss your project scope':'ناقش نطاق مشروعك'}</Link></section>;
 }
