@@ -105,10 +105,13 @@
  .la-site.la-home .la-section-head>.la-text-link{align-self:auto}
  .la-site.la-home .la-section-description{font-size:16px}
  .la-site.la-home .la-mobile-card-content>.la-home-service-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:88%;gap:16px;padding:0 3px 12px;scroll-padding-inline:3px}
- .la-site.la-home .la-home-service-card:nth-child(n){grid-column:auto;min-width:0;scroll-snap-align:start;border-radius:6px}
- .la-site.la-home .la-home-service-card .la-service-model{aspect-ratio:1.7}
- .la-site.la-home .la-home-service-card .la-service-copy{padding:20px}
- .la-site.la-home .la-home-service-card h3{font-size:23px}
+ .la-site.la-home .la-home-service-card:nth-child(n){grid-column:auto;min-width:0;scroll-snap-align:start;border-radius:6px;position:relative}
+ .la-site.la-home .la-home-service-card .la-service-model{position:absolute;top:16px;inset-inline-start:16px;width:76px;height:76px;aspect-ratio:1;border:1px solid #d2ddd2;border-radius:3px}
+ .la-site.la-home .la-home-service-card .la-service-copy{padding:16px;gap:0}
+ .la-site.la-home .la-home-service-card h3{font-size:19px;line-height:1.5;padding-inline-start:92px;min-height:76px;display:flex;align-items:center;margin:0 0 16px}
+ .la-site.la-home .la-home-service-card p{font-size:15px;line-height:1.7;margin:0 0 16px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+ .la-site.la-home .la-home-card-link{padding-top:12px;min-height:36px;font-size:14px}
+ .la-site.la-home .la-home-card-link>span{width:24px;height:24px;font-size:21px}
  .la-site.la-home .la-home-intro.has-image{grid-template-columns:minmax(0,1fr);gap:32px}
  .la-site.la-home .la-home-intro .la-intro-image{max-height:320px;aspect-ratio:1.5;margin-inline-end:10px;box-shadow:8px 8px 0 #e7eee6}
  .la-site.la-home .la-home-intro .la-lead{font-size:16px}

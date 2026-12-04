@@ -5,13 +5,21 @@ import {serviceImage} from '@/lib/service-images';
 import SiteImage from './site-image';
 import ArchitectureScene,{type SceneKind} from './architecture-scene';
 
-/** One clear target per service card, with a concise scope taken from CMS copy. */
+const scopes:Record<number,Record<Lang,string>>={
+ 27:{ar:'الهياكل الخرسانية والمباني، من التأسيس إلى استكمال العناصر الإنشائية.',en:'Concrete structures and masonry, from foundations to structural work.'},
+ 28:{ar:'تجهيز الأسطح والتشطيبات الداخلية والخارجية، حسب نطاق الأعمال المتفق عليه.',en:'Surface preparation and interior and exterior finishes within the agreed scope.'},
+ 29:{ar:'تنسيق الفراغات والخامات والإضاءة، وربط التصميم بالتنفيذ.',en:'Spaces, materials and lighting, with design decisions connected to execution.'},
+ 43:{ar:'تنسيق وتنفيذ مسارات الكهرباء والسباكة والأعمال الميكانيكية.',en:'Coordinated electrical, plumbing and mechanical installations.'},
+ 44:{ar:'تخطيط المراحل ومتابعة التنفيذ والكميات والجودة بالموقع.',en:'Stage planning and site follow-up on execution, quantities and quality.'},
+};
+
+/** One destination and one short scope per homepage service. */
 export default function HomeServices({items,lang}:{items:Item[];lang:Lang}){
  return <div className="la-service-grid la-home-service-grid">{items.map((item,index)=>{
   const image=imageUrl(serviceImage(item));
-  const brief=item.description?.split(/\n\s*\n|\.\s/)[0];
+  const brief=scopes[item.id]?.[lang]||item.description?.split(/\n\s*\n|\.\s/)[0];
   return <Link key={item.id} className="la-home-service-card" href={`/services/${item.id}?lang=${lang}#service-projects`}>
-   <div className="la-service-model">{image?<SiteImage src={image} alt="" width={1000} height={750} sizes="(max-width:760px) 86vw, (max-width:1000px) 46vw, 32vw" loading="lazy"/>:<ArchitectureScene kind={(['structure','interior','terraces'] as SceneKind[])[index%3]}/>}</div>
+   <div className="la-service-model">{image?<SiteImage src={image} alt="" width={1000} height={750} sizes="(max-width:760px) 76px, (max-width:1000px) 46vw, 32vw" loading="lazy"/>:<ArchitectureScene kind={(['structure','interior','terraces'] as SceneKind[])[index%3]}/>}</div>
    <div className="la-service-copy"><h3>{item.title}</h3>{brief&&<p>{brief}</p>}<span className="la-home-card-link">{lang==='en'?'Service & related work':'الخدمة وسابقة الأعمال'}<span aria-hidden="true">+</span></span></div>
   </Link>;
  })}</div>;
