@@ -320,11 +320,11 @@ export const caseStudies:Record<string,CaseStudy>={
   "ap-apartment": {
     "ar": {
       "summary": "تجهيز حوائط الطوب وتنفيذ المحارة حول الفتحات وداخل الغرف، قبل الدهانات والتشطيبات النهائية.",
-      "description": "تعرض شقة AP مرحلة تجهيز الحوائط والمحارة الداخلية. تبدأ الصور بأسطح الطوب وأجزاء جرى تجهيزها، ثم توثّق فرد المونة وتسوية أسطح الحوائط وحواف الفتحات داخل الغرف.\n\nتظهر الأسقف الخرسانية والأرضيات دون تشطيب نهائي، مع علب ومسارات تأسيس في بعض المواضع. ويركّز العرض على تهيئة أسطح الغرف لاستكمال طبقات التشطيب في المراحل التالية."
+      "description": "تعرض شقة سكنية بمدينة السادات مرحلة تجهيز الحوائط والمحارة الداخلية. تبدأ الصور بأسطح الطوب وأجزاء جرى تجهيزها، ثم توثّق فرد المونة وتسوية أسطح الحوائط وحواف الفتحات داخل الغرف.\n\nتظهر الأسقف الخرسانية والأرضيات دون تشطيب نهائي، مع علب ومسارات تأسيس في بعض المواضع. ويركّز العرض على تهيئة أسطح الغرف لاستكمال طبقات التشطيب في المراحل التالية."
     },
     "en": {
       "summary": "Brick-wall preparation and plastering around openings and within rooms, ahead of painting and final finishes.",
-      "description": "AP Apartment is shown during internal wall preparation and plastering. The photographs move from brick surfaces and prepared areas to mortar application and the levelling of walls and opening reveals.\n\nConcrete ceilings and unfinished floors remain visible, with first-fix boxes and routes in some areas. The record focuses on preparing the rooms for the subsequent finish layers."
+      "description": "Residential Apartment in Sadat City is shown during internal wall preparation and plastering. The photographs move from brick surfaces and prepared areas to mortar application and the levelling of walls and opening reveals.\n\nConcrete ceilings and unfinished floors remain visible, with first-fix boxes and routes in some areas. The record focuses on preparing the rooms for the subsequent finish layers."
     },
     "groups": [
       {
