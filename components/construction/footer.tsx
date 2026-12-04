@@ -6,14 +6,14 @@ import {section} from '@/lib/corporate-content';
 import {imageUrl,linkUrl} from '@/lib/construction';
 import type {Lang} from '@/lib/public-api';
 
-export default async function Footer({lang,showProjectLink=true}:{lang:Lang;showProjectLink?:boolean}){
+export default async function Footer({lang,showProjectLink=true,compactIdentity=false}:{lang:Lang;showProjectLink?:boolean;compactIdentity?:boolean}){
  const en=lang==='en',home=await siteData(lang),content=section(home,'la-footer');
  const socials=[['Instagram',home?.instagramUrl],['LinkedIn',home?.linkedinUrl],['WhatsApp',home?.whatsappUrl]].filter(([,url])=>linkUrl(url));
  const hasContact=!!(home?.contactEmail||home?.contactPhone||socials.length);
  return <footer className="la-corporate-footer la-footer-modern">
   <div className="la-wrap">
    <div className="la-footer-heading">
-    <div className="la-footer-identity"><Link href={`/?lang=${lang}`} className="la-brand"><SiteImage fallbackKind="brand" sizes="48px" src={imageUrl(home?.logoUrl)||'/assets/la-mark.svg'} alt="" width="48" height="54"/><span><b>LA</b> CONSTRUCTION</span></Link>{content?.title&&<h2>{content.title}</h2>}{content?.description&&<p>{content.description}</p>}</div>
+    <div className="la-footer-identity"><Link href={`/?lang=${lang}`} className="la-brand"><SiteImage fallbackKind="brand" sizes="48px" src={imageUrl(home?.logoUrl)||'/assets/la-mark.svg'} alt="" width="48" height="54"/><span><b>LA</b> CONSTRUCTION</span></Link>{!compactIdentity&&content?.title&&<h2>{content.title}</h2>}{content?.description&&<p>{content.description}</p>}</div>
     {showProjectLink&&<Link className="la-footer-project" href={`/contact?lang=${lang}`}><span>{en?'Discuss your project':'ناقش مشروعك'}</span><span className="la-footer-project-icon" aria-hidden="true"><ArrowUpRight size={30}/></span></Link>}
    </div>
    <div className={`la-footer-directory ${hasContact?'has-contact':''}`}>

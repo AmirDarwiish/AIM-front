@@ -9,7 +9,7 @@ async function readPublicData(origin:string,path:string){
  return res.json();
 }
 // Only anonymous, published content is cached. Admin reads and writes stay live.
-const cachedPublicData=unstable_cache(readPublicData,['la-public-v1'],{revalidate:60,tags:['la-public-content']});
+const cachedPublicData=unstable_cache(readPublicData,['la-public-v1'],{revalidate:300,tags:['la-public-content']});
 export async function publicData<T>(path:string):Promise<T>{
  return (process.env.AIM_PUBLIC_CACHE_DISABLED==='1'
   ?readPublicData(apiBase(),path):cachedPublicData(apiBase(),path)) as Promise<T>;
