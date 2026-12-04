@@ -43,7 +43,14 @@ try{
  const arabic=await (await fetch(origin+'/contact?lang=ar')).text();assert.ok(arabic.includes('dir="rtl"'));assert.ok(arabic.includes('استفسار عن مشروع'));
 
  assert.ok(featuredRead);assert.ok(home.includes('Client stories'));assert.ok(home.includes('Fixture reviewer'));assert.ok(home.includes('type="range"'));assert.ok(home.includes('A site film'));assert.ok(home.includes('<details'));assert.ok(home.includes('loading="lazy"'));assert.ok(!home.includes('<iframe'));assert.ok(!home.includes('Never show this section'));assert.ok(!home.includes('/assets/review-previews/'));
- assert.ok(home.indexOf('data-section="la-before-after"')<home.indexOf('data-section="la-services"'));assert.ok(home.indexOf('data-section="la-services"')<home.indexOf('data-section="la-testimonials"'));
+ assert.ok(home.indexOf('data-section="la-services"')<home.indexOf('data-section="la-about"'));
+ assert.ok(home.indexOf('data-section="la-about"')<home.indexOf('data-section="la-projects"'));
+ assert.ok(home.indexOf('data-section="la-projects"')<home.indexOf('id="la-process-title"'));
+ assert.ok(home.indexOf('id="la-process-title"')<home.indexOf('data-section="la-before-after"'));
+ assert.ok(home.includes('Define the scope'));assert.ok(home.includes('Have drawings or site photographs?'));
+ assert.ok(home.includes('Discuss your project scope'));assert.equal((home.match(/class="la-home-service-card"/g)||[]).length,1,'one clickable card for each fixture service');
+ assert.equal((home.match(/href="\/services\/41\?lang=en#service-projects"/g)||[]).length,1,'one target per service card');
+ assert.ok(home.indexOf('data-section="la-services"')<home.indexOf('data-section="la-testimonials"'));
  homeOverride={siteName:'LA Construction',sliders:[],sections:[{id:21,sectionKey:'la-testimonials',title:'Empty reviews',items:[]},{id:22,sectionKey:'la-before-after',title:'Missing comparison media',items:[{id:221,title:'Incomplete pair',imageUrl:'https://example.invalid/before.jpg'}]}]};
  const empty=await (await fetch(origin+'/?lang=en')).text();assert.ok(!empty.includes('data-section="la-testimonials"'));assert.ok(!empty.includes('These are not actual client reviews.'));assert.ok(!empty.includes('/assets/review-previews/'));assert.ok(!empty.includes('data-section="la-before-after"'));assert.ok(!empty.includes('Built with precision.'));assert.ok(!empty.includes('Clarity from the start'));homeOverride.sections[0].showOnHome=false;const hiddenPreview=await (await fetch(origin+'/?lang=en')).text();assert.ok(!hiddenPreview.includes('/assets/review-previews/'));homeOverride=null;
  unavailable=true;const failed=await (await fetch(origin+'/about?lang=en')).text();assert.ok(failed.includes('Content is temporarily unavailable'));assert.ok(!failed.includes('Good spaces begin'));const failedService=await (await fetch(origin+'/services/1?lang=en')).text();assert.ok(failedService.includes('Content is temporarily unavailable'));assert.ok(!failedService.includes('From structure to the final detail'));unavailable=false;
