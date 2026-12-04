@@ -28,6 +28,10 @@ function RecoverableImage({mobileSrc,asPicture=false,fallbackKind='photo',onErro
   alt={failed&&props.alt?`${props.alt} — الصورة غير متاحة / Image unavailable`:props.alt}
   loading={props.loading??(props.preload||props.priority?undefined:props.fetchPriority==='high'?'eager':'lazy')}
   decoding={props.decoding??'async'}
+  draggable={false}
+  onDragStart={event=>event.preventDefault()}
+  onContextMenu={event=>event.preventDefault()}
+  data-save-discouraged={fallbackKind==='photo'?'true':undefined}
   data-image-state={attempt}
   data-image-loading={!loaded}
   onLoad={event=>{setLoaded(true);onLoad?.(event)}}

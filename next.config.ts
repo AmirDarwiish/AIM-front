@@ -14,7 +14,11 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: IMAGE_CONFIG.minimumCacheTTL,
   },
   async headers() {
-    return [{source:'/fonts/:path*',headers:[{key:'Cache-Control',value:'public, max-age=31536000, immutable'}]}];
+    return [
+      {source:'/fonts/:path*',headers:[{key:'Cache-Control',value:'public, max-age=31536000, immutable'}]},
+      // Editable assets revalidate after an hour; never cache admin or forms.
+      ...['/assets/:path*','/company-work/:path*','/documents/:path*'].map(source=>({source,headers:[{key:'Cache-Control',value:'public, max-age=3600, stale-while-revalidate=86400'}]})),
+    ];
   },
   typescript: {
     // The project contains Cloudflare-specific files (db/, build/) that are not used on Vercel.

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { captureLeadSource } from '@/lib/lead-attribution';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import type { Lang } from '@/lib/public-api';
 
 export default function Header({ lang, logoUrl }: { lang: Lang; logoUrl?: string }) {
@@ -44,10 +44,18 @@ export default function Header({ lang, logoUrl }: { lang: Lang; logoUrl?: string
     const previous=document.body.style.overflow;
     document.body.style.overflow='hidden';
     nav.current?.querySelector<HTMLAnchorElement>('a')?.focus({preventScroll:true});
+    const trap=(event:KeyboardEvent)=>{
+      if(event.key!=='Tab')return;
+      const controls=Array.from(document.querySelectorAll<HTMLElement>('.la-header a, .la-header button')).filter(el=>el.getClientRects().length);
+      const first=controls[0],last=controls[controls.length-1];
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
+    };
+    document.addEventListener('keydown',trap);
     const desktop=window.matchMedia('(min-width:981px)');
     const closeOnDesktop=()=>{if(desktop.matches)setOpen(false)};
     desktop.addEventListener('change',closeOnDesktop);
-    return()=>{document.body.style.overflow=previous;desktop.removeEventListener('change',closeOnDesktop)};
+    return()=>{document.body.style.overflow=previous;document.removeEventListener('keydown',trap);desktop.removeEventListener('change',closeOnDesktop)};
   },[open]);
 
   const links = [
@@ -56,7 +64,6 @@ export default function Header({ lang, logoUrl }: { lang: Lang; logoUrl?: string
     ['/services', en ? 'Services' : 'الخدمات'],
     ['/projects', en ? 'Projects' : 'المشاريع'],
     ['/portfolio', en ? 'Portfolio' : 'البورتفوليو'],
-    ['/contact', en ? 'Contact' : 'تواصل معنا'],
   ];
 
   return (
@@ -89,8 +96,8 @@ export default function Header({ lang, logoUrl }: { lang: Lang; logoUrl?: string
           href={`${pathname}?lang=${en ? 'ar' : 'en'}`}
           aria-label={en ? 'العربية' : 'English'}
         >{en ? 'عربي' : 'EN'}</Link>
-        <Link className="la-contact-link" href={`/contact?lang=${lang}`}>
-          {en ? 'Start a project' : 'ابدأ مشروعك'}<ArrowUpRight size={16} />
+        <Link onClick={()=>setOpen(false)} className="la-contact-link" href={`/contact?lang=${lang}`}>
+          {en ? 'Start a project' : 'ابدأ مشروعك'}
         </Link>
         <button
           ref={menuButton}
