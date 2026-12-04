@@ -1,4 +1,4 @@
-"""Regression: shared CTA styles must not make the mobile header CTA visible.
+"""Regression: header controls and the inline brand remain visible at their intended widths.
 
 Evaluate the actual public stylesheet cascade, including :is() specificity.
 Requires tinycss2, cssselect2 and lxml.
@@ -24,7 +24,7 @@ def media_matches(query, width):
 def cascade(width, lang, scrolled, menu_open):
     html = f'''<div class="la-site" lang="{lang}" dir="{'rtl' if lang == 'ar' else 'ltr'}">
       <header class="la-header {'is-scrolled' if scrolled else ''}">
-       <a class="la-brand"><img/><span>LA CONSTRUCTION</span></a>
+       <a class="la-brand"><span class="la-brand-image"><svg/><img/></span><span>LA CONSTRUCTION</span></a>
        <nav class="la-nav {'is-open' if menu_open else ''}"><a>Home</a></nav>
        <div class="la-header-actions"><a class="la-language">EN</a><a class="la-contact-link">Start a project</a><button class="la-menu"/></div>
       </header>
@@ -67,10 +67,11 @@ for lang in ['ar','en']:
         for scrolled in [False,True]:
             for menu_open in [False,True]:
                 styles = cascade(width,lang,scrolled,menu_open)
-                assert styles['la-contact-link']['display'] == ('none' if width <= 1100 else 'inline-flex'), (width,lang,styles['la-contact-link'])
-                assert styles['la-menu']['display'] == ('flex' if width <= 980 else 'none'), (width,lang)
+                assert styles['la-contact-link']['display'] == ('none' if 980 < width <= 1100 else 'inline-flex'), (width,lang,styles['la-contact-link'])
+                assert styles['la-menu']['display'] == ('inline-flex' if width <= 980 else 'none'), (width,lang)
                 if width <= 980:
                     assert styles['la-header']['height'] == '72px'
                     assert styles['la-nav']['display'] == ('flex' if menu_open else 'none')
                 assert styles['la-button']['display'] == 'inline-flex'
-print('PASS: CTA hidden through tablet widths, menu reachable on phones, compact header, open/closed and scrolled states; both languages at 10 widths.')
+                assert styles['la-brand-image']['display'] == 'inline-grid'
+print('PASS: compact header controls, visible inline brand, mobile menu and scrolled states; both languages at 10 widths.')

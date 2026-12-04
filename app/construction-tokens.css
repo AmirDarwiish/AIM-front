@@ -135,3 +135,37 @@
  --la-editorial-drawing-width:220px;
  --la-editorial-process-title:34px;
 }}
+
+/* Header states and image recovery share the public design system. */
+.la-site{
+ --la-nav-state-border:#cad7cc80;
+ --la-nav-state-shadow:inset 0 1px 0 #ffffffb3;
+ --la-nav-focus-width:2px;
+ --la-nav-focus-offset:2px;
+ --la-nav-current-mark:2px;
+ --la-brand-width:42px;
+ --la-brand-height:50px;
+ --la-image-placeholder-ink:var(--la-ink);
+ --la-image-placeholder-paper:var(--la-home-canvas);
+ --la-image-placeholder-line:var(--la-home-rule);
+ --la-image-placeholder-accent:var(--la-home-accent);
+}
+.la-site .la-header :is(a,button):focus-visible{outline:var(--la-nav-focus-width) solid var(--la-action-focus);outline-offset:var(--la-nav-focus-offset)}
+.la-site .la-header :is(a,button):focus:not(:focus-visible){outline:none}
+.la-site .la-header .la-language{background:transparent;box-shadow:none}
+.la-site .la-header .la-brand>.la-brand-image{display:inline-grid}
+.la-site .la-brand-image{position:relative;display:inline-grid;width:var(--la-brand-width);height:var(--la-brand-height);flex-shrink:0;overflow:hidden;vertical-align:middle;background:transparent}
+.la-site .la-brand-image>svg,.la-site .la-brand .la-brand-image>img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.la-site .la-brand-image>img[data-image-loading=true]{opacity:0;background:none;animation:none}
+.la-site .la-brand-image[data-brand-loaded=true]>svg{visibility:hidden}
+.la-site .la-image-fallback{color:var(--la-image-placeholder-ink);display:block;max-width:100%;object-fit:contain}
+.la-site .la-image-fallback-paper{fill:var(--la-image-placeholder-paper)}
+.la-site .la-image-fallback-rule{stroke:var(--la-image-placeholder-line)}
+.la-site .la-image-fallback-accent{stroke:var(--la-image-placeholder-accent)}
+.la-site .la-footer-modern .la-brand-image{--la-brand-width:48px;--la-brand-height:54px;color:var(--la-action-on-dark)}
+.la-site .la-footer-modern .la-brand-image>svg{color:var(--la-action-on-dark)}
+@media(max-width:980px){
+ .la-site .la-header{--la-brand-width:34px;--la-brand-height:42px}
+ .la-site .la-header .la-nav.is-open a[aria-current=page]{background:transparent;box-shadow:none;border:0;border-inline-start:var(--la-nav-current-mark) solid var(--la-home-accent);color:var(--la-ink)}
+ .la-site .la-header .la-nav.is-open a:focus-visible{outline-offset:calc(var(--la-nav-focus-offset)*-1)}
+}

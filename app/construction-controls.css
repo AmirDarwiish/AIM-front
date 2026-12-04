@@ -40,7 +40,8 @@
 .la-site :is(.la-footer-project-icon,.la-project-arrow){color:var(--la-action-on-primary);background:var(--la-action-background);border:1px solid var(--la-action-border);box-shadow:var(--la-action-shadow)}
 .la-site .la-footer-project-icon{background:var(--la-action-on-dark);color:var(--la-action-ink)}
 .la-site :is(.la-menu,.la-language,.la-carousel-controls button,.la-media-dialog-heading button){color:var(--la-action-text);border-color:var(--la-action-border);border-radius:var(--la-action-radius)}
-.la-site :is(.la-menu,.la-language,.la-carousel-controls button,.la-media-dialog-heading button):hover{background:var(--la-action-secondary-hover);color:var(--la-action-ink)}
+.la-site :is(.la-carousel-controls button,.la-media-dialog-heading button):hover{background:var(--la-action-secondary-hover);color:var(--la-action-ink)}
+@media(hover:hover) and (pointer:fine){.la-site .la-header :is(.la-menu,.la-language):hover{background:var(--la-action-secondary-hover);color:var(--la-action-ink)}}
 .la-site .la-site-films .la-carousel-controls button{color:var(--la-action-on-dark)}
 .la-site .la-site-films .la-carousel-controls button:hover{color:var(--la-action-ink)}
 .la-site .la-lightbox button{color:var(--la-action-on-dark);background:var(--la-action-viewer-fill);border-color:var(--la-action-subtle-border);border-radius:var(--la-action-radius)}

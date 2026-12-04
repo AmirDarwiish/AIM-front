@@ -12,6 +12,7 @@ export default function Header({ lang, logoUrl }: { lang: Lang; logoUrl?: string
   const [open, setOpen] = useState(false);
   const menuButton=useRef<HTMLButtonElement>(null);
   const nav=useRef<HTMLElement>(null);
+  const keyboardOpen=useRef(false);
   const [scrolled, setScrolled] = useState(false);
   const en = lang === 'en';
   const pathname = usePathname();
@@ -33,17 +34,17 @@ export default function Header({ lang, logoUrl }: { lang: Lang; logoUrl?: string
 
   useEffect(() => {
     const close = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {setOpen(false);menuButton.current?.focus()}
+      if (event.key === 'Escape' && open) {setOpen(false);menuButton.current?.focus()}
     };
     window.addEventListener('keydown', close);
     return () => window.removeEventListener('keydown', close);
-  }, []);
+  }, [open]);
 
   useEffect(()=>{
     if(!open)return;
     const previous=document.body.style.overflow;
     document.body.style.overflow='hidden';
-    nav.current?.querySelector<HTMLAnchorElement>('a')?.focus({preventScroll:true});
+    if(keyboardOpen.current)nav.current?.querySelector<HTMLAnchorElement>('a')?.focus({preventScroll:true});
     const trap=(event:KeyboardEvent)=>{
       if(event.key!=='Tab')return;
       const controls=Array.from(document.querySelectorAll<HTMLElement>('.la-header a, .la-header button')).filter(el=>el.getClientRects().length);
@@ -93,6 +94,7 @@ export default function Header({ lang, logoUrl }: { lang: Lang; logoUrl?: string
       <div className="la-header-actions">
         <Link
           className="la-language"
+          onClick={event=>{setOpen(false);if(event.detail>0)event.currentTarget.blur()}}
           href={`${pathname}?lang=${en ? 'ar' : 'en'}`}
           aria-label={en ? 'العربية' : 'English'}
         >{en ? 'عربي' : 'EN'}</Link>
@@ -103,7 +105,7 @@ export default function Header({ lang, logoUrl }: { lang: Lang; logoUrl?: string
           ref={menuButton}
           type="button"
           className="la-menu"
-          onClick={() => setOpen(value => !value)}
+          onClick={event=>{keyboardOpen.current=event.detail===0;if(event.detail>0)event.currentTarget.focus({preventScroll:true});setOpen(value=>!value)}}
           aria-expanded={open}
           aria-controls="la-navigation"
           aria-label={en ? (open ? 'Close menu' : 'Open menu') : (open ? 'إغلاق القائمة' : 'فتح القائمة')}

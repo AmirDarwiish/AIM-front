@@ -1,9 +1,11 @@
 /** Shared image delivery, quality and fallback tokens for the public website. */
 const colors={paper:'#f3f4f1',ink:'#303d37',line:'#d7ddd7',accent:'#82968a'};
-const mark='<path d="M13 8H35L31 12V75H65V80H17V13Z"/><path d="M61 29L98 103H78L53 49L26 103H17L61 29Z"/>';
+const brandPaths=['M13 8H35L31 12V75H65V80H17V13Z','M61 29L98 103H78L53 49L26 103H17L61 29Z'];
+const mark=brandPaths.map(d=>`<path d="${d}"/>`).join('');
 const svgData=(svg:string)=>`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 
 export const IMAGE_CONFIG={
+ brandPaths,
  quality:82,
  previewQuality:90,
  heroQuality:100,
