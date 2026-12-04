@@ -1,4 +1,5 @@
 import SiteImage from './site-image';
+import WhatsAppButton from './whatsapp-button';
 import Link from 'next/link';
 import {ArrowUpRight} from 'lucide-react';
 import {siteData} from '@/lib/construction-server';
@@ -10,7 +11,7 @@ export default async function Footer({lang,showProjectLink=true,compactIdentity=
  const en=lang==='en',home=await siteData(lang),content=section(home,'la-footer');
  const socials=[['Instagram',home?.instagramUrl],['LinkedIn',home?.linkedinUrl],['WhatsApp',home?.whatsappUrl]].filter(([,url])=>linkUrl(url));
  const hasContact=!!(home?.contactEmail||home?.contactPhone||socials.length);
- return <footer className="la-corporate-footer la-footer-modern">
+ return <><WhatsAppButton phone={home?.contactPhone} url={home?.whatsappUrl} lang={lang}/><footer className="la-corporate-footer la-footer-modern">
   <div className="la-wrap">
    <div className="la-footer-heading">
     <div className="la-footer-identity"><Link href={`/?lang=${lang}`} className="la-brand"><SiteImage fallbackKind="brand" sizes="48px" src={imageUrl(home?.logoUrl)||'/assets/la-mark.svg'} alt="" width="48" height="54"/><span><b>LA</b> CONSTRUCTION</span></Link>{!compactIdentity&&content?.title&&<h2>{content.title}</h2>}{content?.description&&<p>{content.description}</p>}</div>
@@ -22,5 +23,5 @@ export default async function Footer({lang,showProjectLink=true,compactIdentity=
    </div>
    <div className="la-footer-base"><small>© {new Date().getFullYear()} LA Construction</small><Link href={`/?lang=${en?'ar':'en'}`} lang={en?'ar':'en'}>{en?'العربية':'English'}</Link></div>
   </div>
- </footer>;
+ </footer></>;
 }
