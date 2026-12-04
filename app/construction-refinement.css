@@ -38,3 +38,16 @@
 }
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.la-site :is(.la-project-card,.la-service-grid article,.la-story-card,.la-guide-grid article):hover{transform:translateY(-3px);box-shadow:var(--la-glass-hover-shadow)}}
 @media(prefers-reduced-motion:reduce){.la-site :is(.la-project-card,.la-service-grid article,.la-story-card,.la-guide-grid article,.la-nav a){transition:none}}
+
+/* Architectural WhatsApp control: no image request or client JavaScript. */
+.la-site{--la-whatsapp-ink:#1c6349;--la-whatsapp-fill:#f9fffbeb;--la-whatsapp-edge:#d3e8dc;--la-whatsapp-size:62px;--la-whatsapp-offset:22px}
+.la-site .la-whatsapp-float{position:fixed;inset-inline-end:var(--la-whatsapp-offset);bottom:calc(var(--la-whatsapp-offset) + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:10px;max-width:calc(100vw - 32px);color:var(--la-whatsapp-ink);text-decoration:none;border-radius:17px;isolation:isolate}
+.la-site .la-whatsapp-icon{display:grid;place-items:center;flex-shrink:0;width:var(--la-whatsapp-size);height:var(--la-whatsapp-size);background:var(--la-whatsapp-fill);border:1px solid var(--la-whatsapp-edge);border-radius:17px;box-shadow:0 12px 26px -10px #143c3652,inset 0 1px 0 #fff,inset 0 -3px 0 #174c3814;transition:transform 180ms ease,box-shadow 180ms ease}
+.la-site .la-whatsapp-icon svg{width:46px;height:46px;stroke:currentColor}
+.la-site .la-whatsapp-guide{stroke-width:.65;opacity:.5}
+.la-site .la-whatsapp-label{display:flex;flex-direction:column;gap:2px;padding:9px 14px;background:var(--la-whatsapp-fill);border:1px solid var(--la-whatsapp-edge);border-radius:10px;box-shadow:0 5px 18px #143c3612;font-size:14px;line-height:1.5}
+.la-site .la-whatsapp-label b{font-size:14px;font-weight:600;letter-spacing:.06em}
+.la-site .la-whatsapp-float:focus-visible{outline:3px solid var(--la-whatsapp-ink);outline-offset:5px}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.la-site .la-whatsapp-float:hover .la-whatsapp-icon{transform:translateY(-3px);box-shadow:0 17px 30px -12px #143c3666,inset 0 1px 0 #fff}}
+@media(max-width:760px){.la-site{--la-whatsapp-size:56px;--la-whatsapp-offset:14px}.la-site .la-whatsapp-label>span{display:none}.la-site .la-whatsapp-label{padding:8px 10px}.la-site .la-whatsapp-label b{font-size:13px}.la-site .la-whatsapp-icon svg{width:42px;height:42px}.la-site .la-footer-base{padding-bottom:90px}}
+@media(prefers-reduced-motion:reduce){.la-site .la-whatsapp-icon{transition:none}}
