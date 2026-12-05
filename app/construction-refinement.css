@@ -44,13 +44,13 @@
 .la-site .la-project-title .la-lead{max-width:var(--la-reading-width)}
 .la-site .la-project-index{padding-block:var(--la-section-space)}
 .la-site .la-project-index .la-project-grid{gap:var(--la-space-10) var(--la-card-gap)}
-.la-site .la-project-card{padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+.la-site .la-project-grid .la-project-card{padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
 .la-site .la-project-card .la-project-image{border-radius:var(--la-radius-image);box-shadow:none;transform:none;overflow:hidden}
 .la-site .la-project-body{min-width:0;padding-top:var(--la-space-4)}
 .la-site .la-project-body .la-project-meta{margin-top:0;color:var(--la-muted);font-size:var(--la-type-caption)}
 .la-site .la-project-body h3{margin-top:var(--la-space-2);line-height:var(--la-leading-heading)}
 .la-site .la-project-body p{line-height:var(--la-leading-body)}
-.la-site .la-project-card:hover{box-shadow:none}
+.la-site .la-project-grid .la-project-card:hover{box-shadow:none}
 .la-site :is(.la-service-cover,.la-service-detail-photo,.la-company-photo,.la-project-cover){border-radius:var(--la-radius-image);box-shadow:none;transform:none}
 .la-site .la-services-catalogue{gap:var(--la-space-8)}
 .la-site .la-services-catalogue article:nth-child(n){padding:var(--la-space-8);border:var(--la-rule-width) solid var(--la-line);border-radius:var(--la-surface-radius);background:var(--la-paper);box-shadow:none;gap:var(--la-layout-gap)}
@@ -60,7 +60,7 @@
 .la-site .la-values-band{padding-block:var(--la-section-space)}
 .la-site .la-values-grid article{padding:var(--la-space-6);border:var(--la-rule-width) solid var(--la-line);box-shadow:none}
 .la-site .la-contact-page>aside{padding:var(--la-space-6);background:var(--la-home-soft);border:var(--la-rule-width) solid var(--la-line);border-radius:var(--la-surface-radius);box-shadow:none}
-.la-site .la-contact-panel{padding:var(--la-space-8);background:var(--la-paper);border:var(--la-rule-width) solid var(--la-line);box-shadow:none}
+.la-site .la-contact-page .la-contact-panel{padding:var(--la-space-8);background:var(--la-paper);border:var(--la-rule-width) solid var(--la-line);box-shadow:none}
 .la-site .la-contact-panel>p{line-height:var(--la-leading-body)}
 .la-site .la-chapter-copy{border-inline-start-color:var(--la-home-accent)}
 .la-site .la-gallery>figure::before,.la-site .la-gallery>figure::after{display:none}
@@ -78,7 +78,7 @@
  .la-site .la-page-hero{padding-block:var(--la-space-5) var(--la-space-8)}
  .la-site .la-page-heading{margin-top:var(--la-space-6)}
  .la-site .la-services-catalogue article:nth-child(n){padding:var(--la-space-5);gap:var(--la-space-6)}
- .la-site .la-contact-panel{padding:var(--la-space-6)}
+ .la-site .la-contact-page .la-contact-panel{padding:var(--la-space-6)}
  .la-site .la-project-title{padding-block:var(--la-space-6) var(--la-space-8)}
  .la-site .la-project-index .la-project-grid{gap:var(--la-space-8)}
  .la-site .la-footer-directory.has-contact{grid-template-columns:minmax(0,1fr)}
