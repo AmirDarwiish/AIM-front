@@ -1,8 +1,7 @@
-/* Shared restrained depth; only navigation needs a live backdrop blur. */
+/* Shared navigation and page geometry. Materials live in construction-surfaces.css. */
 
-.la-site :is(.la-project-card,.la-service-grid article,.la-services-catalogue article,.la-values-grid article,.la-story-card,.la-service-detail aside,.la-contact-panel,.la-guide-grid article,.la-guide-checklist){backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:var(--la-glass-shadow)}
-.la-site .la-header{gap:20px;border-bottom:var(--la-rule-width) solid var(--la-header-rule);box-shadow:none}
-.la-site .la-header.is-scrolled{box-shadow:var(--la-glass-shadow)}
+.la-site .la-header{gap:20px;}
+
 .la-site .la-nav a{position:relative;padding:9px 12px;border:0;border-radius:var(--la-action-radius);transition:background var(--la-motion-fast),color var(--la-motion-fast)}
 .la-site .la-nav a[aria-current=page]{background:transparent;color:var(--la-ink);box-shadow:none}
 @media(hover:hover) and (pointer:fine){.la-site .la-nav a:hover{background:var(--la-nav-fill);color:var(--la-ink);box-shadow:none}}
@@ -11,14 +10,14 @@
 .la-site :is(.la-menu,.la-language){min-height:44px;min-width:44px;display:inline-flex;align-items:center;justify-content:center}
 .la-site .la-menu{display:none}
 .la-site img[data-save-discouraged=true]{user-select:none;-webkit-user-select:none;-webkit-user-drag:none;-webkit-touch-callout:none}
-.la-site :is(.la-project-card,.la-service-grid article,.la-story-card,.la-guide-grid article){transition:box-shadow var(--la-motion-fast),border-color var(--la-motion-fast)}
+
 .la-site :is(.la-intro-image,.la-company-photo){box-shadow:var(--la-glass-shadow);border:var(--la-glass-border);border-radius:var(--la-surface-radius)}
 .la-site :is(.la-preview-action,.la-service-cover,.la-project-cover){box-shadow:var(--la-glass-shadow)}
 @media(min-width:981px){.la-site .la-nav a{font-size:14px}.la-site .la-header-actions{gap:12px}}
 @media(max-width:980px){
  .la-site .la-menu{display:inline-flex}
  .la-site .la-header .la-contact-link{display:inline-flex;min-height:44px;padding:9px 12px;font-size:14px}
- .la-site .la-nav.is-open{inset-inline:var(--la-gutter);top:calc(100% + 8px);padding:10px;background:var(--la-glass-solid);border:var(--la-rule-width) solid var(--la-line);border-radius:var(--la-surface-radius);box-shadow:var(--la-glass-hover-shadow);max-height:calc(100dvh - 100px);overscroll-behavior:contain}
+ .la-site .la-nav.is-open{inset-inline:var(--la-gutter);top:calc(100% + 8px);padding:10px;max-height:calc(100dvh - 100px);overscroll-behavior:contain;}
  .la-site .la-nav.is-open a{min-height:48px;border:0;padding:12px 16px}
 }
 @media(max-width:480px){
@@ -28,13 +27,12 @@
  .la-site .la-header .la-brand{gap:0}
  .la-site .la-header .la-brand>span{display:none}
 }
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.la-site :is(.la-project-card,.la-service-grid article,.la-story-card,.la-guide-grid article):hover{transform:none;box-shadow:var(--la-glass-hover-shadow)}}
-@media(prefers-reduced-motion:reduce){.la-site :is(.la-project-card,.la-service-grid article,.la-story-card,.la-guide-grid article,.la-nav a){transition:none}}
-
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){}
+@media(prefers-reduced-motion:reduce){}
 
 /* Shared page hierarchy and photography. Home composition is owned by construction-home.css. */
-.la-site .la-nav a[aria-current=page]::after{content:'';position:absolute;inset-inline:12px;bottom:3px;height:var(--la-rule-width);background:var(--la-home-accent)}
-.la-site .la-nav a[href^='/portfolio']{border-bottom:0}
+.la-site .la-nav a[aria-current=page]::after{content:"";position:absolute;inset-inline:12px;bottom:3px;height:var(--la-rule-width);background:var(--la-home-accent)}
+.la-site .la-nav a[href^="/portfolio"]{border-bottom:0}
 .la-site .la-page-hero{padding-block:var(--la-space-6) var(--la-space-12);background:var(--la-home-soft);border-bottom:var(--la-rule-width) solid var(--la-line)}
 .la-site .la-page-heading{margin-top:var(--la-space-8)}
 .la-site .la-page-heading h1{max-width:var(--la-heading-width);line-height:var(--la-leading-heading);text-wrap:balance}
@@ -44,23 +42,23 @@
 .la-site .la-project-title .la-lead{max-width:var(--la-reading-width)}
 .la-site .la-project-index{padding-block:var(--la-section-space)}
 .la-site .la-project-index .la-project-grid{gap:var(--la-space-10) var(--la-card-gap)}
-.la-site .la-project-grid .la-project-card{padding:0;border:0;border-radius:0;box-shadow:none;background:transparent}
+
 .la-site .la-project-card .la-project-image{border-radius:var(--la-radius-image);box-shadow:none;transform:none;overflow:hidden}
 .la-site .la-project-body{min-width:0;padding-top:var(--la-space-4)}
 .la-site .la-project-body .la-project-meta{margin-top:0;color:var(--la-muted);font-size:var(--la-type-caption)}
 .la-site .la-project-body h3{margin-top:var(--la-space-2);line-height:var(--la-leading-heading)}
 .la-site .la-project-body p{line-height:var(--la-leading-body)}
-.la-site .la-project-grid .la-project-card:hover{box-shadow:none}
+
 .la-site :is(.la-service-cover,.la-service-detail-photo,.la-company-photo,.la-project-cover){border-radius:var(--la-radius-image);box-shadow:none;transform:none}
 .la-site .la-services-catalogue{gap:var(--la-space-8)}
-.la-site .la-services-catalogue article:nth-child(n){padding:var(--la-space-8);border:var(--la-rule-width) solid var(--la-line);border-radius:var(--la-surface-radius);background:var(--la-paper);box-shadow:none;gap:var(--la-layout-gap)}
+.la-site .la-services-catalogue article:nth-child(n){padding:var(--la-space-8);gap:var(--la-layout-gap);}
 .la-site .la-services-catalogue .la-service-cover{border-radius:var(--la-radius-image);box-shadow:none;transform:none}
 .la-site .la-services-catalogue .la-service-copy p{max-width:var(--la-reading-width)}
 .la-site .la-company-story{padding-block:var(--la-section-space)}
 .la-site .la-values-band{padding-block:var(--la-section-space)}
-.la-site .la-values-grid article{padding:var(--la-space-6);border:var(--la-rule-width) solid var(--la-line);box-shadow:none}
-.la-site .la-contact-page>aside{padding:var(--la-space-6);background:var(--la-home-soft);border:var(--la-rule-width) solid var(--la-line);border-radius:var(--la-surface-radius);box-shadow:none}
-.la-site .la-contact-page .la-contact-panel{padding:var(--la-space-8);background:var(--la-paper);border:var(--la-rule-width) solid var(--la-line);box-shadow:none}
+.la-site .la-values-grid article{padding:var(--la-space-6);}
+.la-site .la-contact-page>aside{padding:var(--la-space-6);}
+.la-site .la-contact-page .la-contact-panel{padding:var(--la-space-8);}
 .la-site .la-contact-panel>p{line-height:var(--la-leading-body)}
 .la-site .la-chapter-copy{border-inline-start-color:var(--la-home-accent)}
 .la-site .la-gallery>figure::before,.la-site .la-gallery>figure::after{display:none}
