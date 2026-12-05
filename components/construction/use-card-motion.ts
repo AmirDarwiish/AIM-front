@@ -1,5 +1,6 @@
 'use client';
 import {useCallback,useEffect,useRef,useState} from 'react';
+import {rtlScrollMode,logicalOffset,physicalOffset,nearestCard} from '@/lib/card-scroll';
 
 const CARD_MOTION={interval:6000,resumeDelay:10000};
 
@@ -11,10 +12,13 @@ export function useCardMotion(count:number,en:boolean,enabled=true){
  const pause=useCallback(()=>{resume.current=Date.now()+CARD_MOTION.resumeDelay},[]);
  const move=useCallback((next:number)=>{
   const node=track.current,cards=node?.querySelector('.la-featured-grid')||node,card=cards?.children[next] as HTMLElement|undefined;if(!node||!card)return;
-  const box=node.getBoundingClientRect(),target=card.getBoundingClientRect();
-  const delta=en?target.left-box.left:target.right-box.right;
-  const left=node.scrollLeft+delta;
-  try{node.scrollTo({left,behavior:window.matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}catch{node.scrollLeft=left}
+  const box=node.getBoundingClientRect(),target=card.getBoundingClientRect(),max=Math.max(0,node.scrollWidth-node.clientWidth);
+  const mode=en?'negative':rtlScrollMode(node.ownerDocument);
+  const current=logicalOffset(node.scrollLeft,max,en,mode);
+  const delta=en?target.left-box.left:box.right-target.right;
+  // Direct assignment also works where Safari silently ignores scrollTo options.
+  node.scrollLeft=physicalOffset(current+delta,max,en,mode);
+
  },[en]);
  useEffect(()=>{
   const node=track.current;if(!node)return;
@@ -23,13 +27,15 @@ export function useCardMotion(count:number,en:boolean,enabled=true){
   if(media.addEventListener)media.addEventListener('change',resize);else media.addListener(resize);
   let frame=0;
   const measure=()=>{
-   frame=0;const box=node.getBoundingClientRect();let nearest=0,distance=Infinity;
-   Array.from((node.querySelector('.la-featured-grid')||node).children).forEach((card,i)=>{const b=card.getBoundingClientRect(),d=Math.abs(en?b.left-box.left:b.right-box.right);if(d<distance){nearest=i;distance=d}});
+   frame=0;const box=node.getBoundingClientRect(),max=Math.max(0,node.scrollWidth-node.clientWidth);
+   const mode=en?'negative':rtlScrollMode(node.ownerDocument),position=logicalOffset(node.scrollLeft,max,en,mode);
+   const targets=Array.from((node.querySelector('.la-featured-grid')||node).children).map(card=>{const b=card.getBoundingClientRect();return Math.max(0,Math.min(max,position+(en?b.left-box.left:box.right-b.right)))});
+   const nearest=nearestCard(position,targets);
    index.current=nearest;setActive(nearest);
   };
   const scroll=()=>{if(!frame)frame=requestAnimationFrame(measure)};
-  node.addEventListener('scroll',scroll,{passive:true});window.addEventListener('resize',scroll,{passive:true});measure();
-  return()=>{node.removeEventListener('scroll',scroll);window.removeEventListener('resize',scroll);cancelAnimationFrame(frame);if(media.removeEventListener)media.removeEventListener('change',resize);else media.removeListener(resize)};
+  node.addEventListener('scroll',scroll,{passive:true});node.addEventListener('touchend',scroll,{passive:true});window.addEventListener('resize',scroll,{passive:true});measure();
+  return()=>{node.removeEventListener('scroll',scroll);node.removeEventListener('touchend',scroll);window.removeEventListener('resize',scroll);cancelAnimationFrame(frame);if(media.removeEventListener)media.removeEventListener('change',resize);else media.removeListener(resize)};
  },[en,count]);
  useEffect(()=>{
   const node=root.current;if(!node||!enabled||count<2)return;
