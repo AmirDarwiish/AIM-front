@@ -1,6 +1,7 @@
 /* Material ownership lives here. Component sheets own geometry and typography;
    construction-tokens.css owns every material value. Photographs stay sharp. */
 .la-site{background:var(--la-page-gradient)}
+.la-site.la-home .la-home-assurance li,
 .la-site :is(.la-project-card,.la-home-service-card,.la-service-grid article,.la-services-catalogue article,.la-values-grid article,.la-story-card,.la-service-detail aside,.la-contact-panel,.la-contact-page>aside,.la-guide-grid article,.la-guide-checklist,.la-home-guide-row,.la-home-start,.la-hero-dimensional .la-hero-text){
  background:var(--la-glass-gradient);
  border:var(--la-glass-border);
@@ -30,7 +31,7 @@
 .la-site .la-nav.is-open{border-radius:var(--la-surface-radius)}
 
 /* Floating controls share the edge highlight, while primary actions keep a solid emphasis. */
-.la-site :is(.la-menu,.la-language,.la-portfolio-link,.la-faq-toggle,.la-service-work-link,.la-pagination a,.la-comparison-tabs button,.la-service-tags a,.la-carousel-controls button,.la-media-dialog-heading button){
+.la-site :is(.la-home-card-link,.la-home-intro .la-company-links .la-text-link,.la-section-head>.la-text-link,.la-menu,.la-language,.la-portfolio-link,.la-faq-toggle,.la-service-work-link,.la-pagination a,.la-comparison-tabs button,.la-service-tags a,.la-carousel-controls button,.la-media-dialog-heading button){
  background:var(--la-glass-control);
  border:var(--la-glass-border);
  border-radius:var(--la-control-radius);
