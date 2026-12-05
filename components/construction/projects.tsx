@@ -16,7 +16,7 @@ export default function Projects({
 }) {
   return (
     <div className={`la-project-grid ${featured ? 'la-featured-grid' : ''}`} data-count={items.length}>
-      {items.map((project) => {
+      {items.map((project,index) => {
         const cover = imageUrl(featured&&project.slug==='purity'?'/assets/home/drone-enhanced.webp':project.coverUrl);
         return (
           <Link
@@ -31,7 +31,7 @@ export default function Projects({
                   alt={project.title}
                   width="1200"
                   height="900"
-                  sizes="(max-width:760px) 90vw, (max-width:1100px) 46vw, 32vw"
+                  sizes={featured?"(max-width:760px) 85vw, 78vw":"(max-width:760px) 90vw, (max-width:1100px) 46vw, 32vw"}
                   loading="lazy"
                   decoding="async"
                 />
@@ -43,12 +43,12 @@ export default function Projects({
               </span>
             </div>
             <div className="la-project-body">
-            {(project.category||project.year)&&<div className="la-project-meta">
+            {(featured||project.category||project.year)&&<div className="la-project-meta">
+              {featured&&<span className="la-project-sequence" aria-hidden="true">{String(index+1).padStart(2,'0')}</span>}
               {project.category&&<span>{project.category}</span>}
               {project.year&&<span>{project.year}</span>}
             </div>}
             <h3>{project.title}</h3>
-            {featured&&project.summary&&<span className="la-project-scope-label">{lang==='en'?'Work shown':'نطاق الأعمال المعروض'}</span>}
             {project.summary && <p className="la-project-summary">{project.summary}</p>}
             {project.location && <p>{project.location}</p>}
             {featured&&<span className="la-project-detail-link">{lang==='en'?'View execution details':'شاهد تفاصيل التنفيذ'}<ArrowUpRight className="la-home-symbol" aria-hidden="true"/></span>}

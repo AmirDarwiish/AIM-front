@@ -1,5 +1,15 @@
 /* Public visual tokens: shared by cards, sections, actions and both languages. */
 .la-site{
+ --la-work-paper:#e7ece3;
+ --la-work-slide-width:82%;
+ --la-work-gap:32px;
+ --la-work-image-ratio:16/9;
+ --la-work-title:clamp(28px,3.3vw,44px);
+ --la-work-section-title:clamp(36px,4vw,56px);
+ --la-work-index-size:32px;
+ --la-work-control-size:48px;
+ --la-work-progress-width:240px;
+ --la-work-progress-height:2px;
  --la-page-gradient:var(--la-paper);
  --la-glass-fill:#fcfcf9ed;
  --la-glass-solid:var(--la-paper);
@@ -243,3 +253,5 @@
 @media(max-width:900px){.la-site{--la-hero-title-size:clamp(28px,6.3vw,38px);--la-hero-panel-inset:20px}}
 @media(max-width:480px){.la-site{--la-hero-title-size:clamp(23px,6.7vw,31px);--la-hero-panel-inset:15px;--la-photo-shadow:0 16px 30px -18px #14291d50,0 4px 10px -7px #14291d20;--la-photo-radius:7px}}
 @media(max-width:359px){.la-site{--la-hero-panel-inset:12px}}
+
+@media(max-width:760px){.la-site{--la-work-slide-width:90%;--la-work-gap:16px;--la-work-image-ratio:4/3;--la-work-title:26px;--la-work-section-title:34px;--la-work-control-size:44px;--la-work-progress-width:120px}}
