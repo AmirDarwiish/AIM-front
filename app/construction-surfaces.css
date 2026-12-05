@@ -1,24 +1,5 @@
 /* Shared public-site materials. Admin screens retain their own theme. */
-.la-site{
- --la-page-gradient:radial-gradient(ellipse at 95% 8%,#dce8df80,transparent 42%),linear-gradient(145deg,#fafcf9,#f1f5f0 58%,#fafbf7);
- --la-glass-fill:#ffffffba;
- --la-glass-solid:#f8fbf7;
- --la-glass-gradient:linear-gradient(135deg,#ffffffed,#f2f7efb8);
- --la-glass-border:1px solid #ffffffd9;
- --la-glass-shadow:0 12px 32px #1932250d,inset 0 1px 0 #fff;
- --la-glass-hover-shadow:0 18px 42px #19322519,inset 0 1px 0 #fff;
- --la-glass-blur:16px;
- --la-control-fill:#ffffffe0;
- --la-control-border:1px solid #bdccbb;
- --la-hero-shade:linear-gradient(90deg,#102116d9,#1021165c 65%,#10211615);
- --la-surface-radius:18px;
- --la-section-gradient:linear-gradient(125deg,#e6eee5ab,#f7faf4c7);
- --la-footer-gradient:radial-gradient(ellipse at 85% 0%,#49675066,transparent 65%),linear-gradient(140deg,#1e3025,#111b15);
- --la-card-face:var(--la-glass-gradient);
- --la-card-rest:var(--la-glass-shadow);
- --la-card-raised:var(--la-glass-hover-shadow);
- background:var(--la-page-gradient);
-}
+.la-site{background:var(--la-page-gradient);}
 .la-site .la-header,.la-site .la-header.is-scrolled{background:var(--la-glass-fill);border-bottom:var(--la-glass-border);backdrop-filter:blur(var(--la-glass-blur));-webkit-backdrop-filter:blur(var(--la-glass-blur))}
 .la-site :is(.la-project-card,.la-service-grid article,.la-services-catalogue article,.la-values-grid article,.la-story-card,.la-service-detail aside,.la-contact-panel,.la-guide-grid article,.la-guide-checklist){
  background:var(--la-glass-gradient);border:var(--la-glass-border);border-radius:var(--la-surface-radius);box-shadow:var(--la-glass-shadow);

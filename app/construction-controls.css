@@ -1,25 +1,5 @@
 /* Public action colors and states. Layout and visibility belong to each component. */
-.la-site{
- --la-action-ink:#242424;
- --la-action-text:#343434;
- --la-action-on-dark:#f6f6f3;
- --la-action-on-primary:#fff;
- --la-action-background:#242424;
- --la-action-hover:#3b3b3b;
- --la-action-border:#242424;
- --la-action-focus:#555;
- --la-action-shadow:0 3px 10px #00000012;
- --la-action-radius:6px;
- --la-action-height:48px;
- --la-action-disabled-opacity:.5;
- --la-action-motion:160ms ease;
- --la-action-secondary-fill:#ffffffb8;
- --la-action-secondary-hover:#ededeb;
- --la-action-viewer-fill:#242424e6;
- --la-action-subtle-border:#d5d5d0;
- --la-accent-gradient:var(--la-action-background);
- --la-bronze:var(--la-action-text);
-}
+
 .la-site :is(.la-button,.la-hero .la-button,.la-contact-form .la-button,.la-corporate-cta .la-button,.la-contact-link){
  align-items:center;justify-content:center;gap:14px;min-height:var(--la-action-height);padding:12px 22px;
  background:var(--la-action-background);color:var(--la-action-on-primary);border:1px solid var(--la-action-border);border-radius:var(--la-action-radius);box-shadow:var(--la-action-shadow);

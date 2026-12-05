@@ -42,6 +42,7 @@ export default function Projects({
                 <ArrowUpRight size={23} />
               </span>
             </div>
+            <div className="la-project-body">
             {(project.category||project.year)&&<div className="la-project-meta">
               {project.category&&<span>{project.category}</span>}
               {project.year&&<span>{project.year}</span>}
@@ -51,6 +52,7 @@ export default function Projects({
             {project.summary && <p className="la-project-summary">{project.summary}</p>}
             {project.location && <p>{project.location}</p>}
             {featured&&<span className="la-project-detail-link">{lang==='en'?'View execution details':'شاهد تفاصيل التنفيذ'}<ArrowUpRight className="la-home-symbol" aria-hidden="true"/></span>}
+            </div>
           </Link>
         );
       })}
