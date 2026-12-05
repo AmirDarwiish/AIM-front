@@ -30,6 +30,12 @@ function ProjectTrack({children,count,label,lang}:Props){
   media.addEventListener('change',update);
   return()=>media.removeEventListener('change',update);
  },[]);
+ useEffect(()=>{
+  if(!api)return;
+  const slides=api.slideNodes();
+  slides.forEach((slide,index)=>{slide.dataset.active=String(index===selected)});
+  return()=>slides.forEach(slide=>{delete slide.dataset.active});
+ },[api,selected]);
  const move=(next:boolean)=>{if(next)api?.scrollNext(reduced.current);else api?.scrollPrev(reduced.current)};
  return <div className="la-work-carousel" dir={en?'ltr':'rtl'} role="region" aria-roledescription={en?'carousel':'عارض مشاريع'} aria-label={label} data-ready={!!api} data-count={count}>
   <div ref={viewport} className="la-work-viewport" id={id} onKeyDown={event=>{
