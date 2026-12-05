@@ -1,0 +1,9 @@
+/* Legacy iOS keeps the composition and material edges with fewer moving/filtered layers. */
+html[data-la-performance=lite] .la-site .la-project-photo-scene,
+html[data-la-performance=lite] .la-site .la-photo-layers,
+html[data-la-performance=lite] .la-site .la-photo-reveal{perspective:none;transform-style:flat;transition:none;animation:none}
+html[data-la-performance=lite] .la-site .la-photo-plane{animation:none;transition:none;transform-style:flat}
+html[data-la-performance=lite] .la-site .la-home-section-drawing svg{animation:none;transform:none}
+html[data-la-performance=lite] .la-site .la-whatsapp-icon{filter:none;transition:none}
+html[data-la-performance=lite] .la-skeleton,
+html[data-la-performance=lite] [data-image-loading=true]{animation:none;background-image:none}

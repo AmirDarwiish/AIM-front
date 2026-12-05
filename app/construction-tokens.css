@@ -31,6 +31,9 @@
  --la-wa-highlight:var(--la-brand-white);
  --la-glass-edge:#b5a79780;
  --la-glass-hover-edge:#b5a797d9;
+ --la-glass-content-filter:blur(var(--la-glass-content-blur)) saturate(var(--la-glass-saturation));
+ --la-glass-navigation-filter:blur(var(--la-glass-navigation-blur)) saturate(var(--la-glass-saturation));
+ --la-glass-control-filter:blur(var(--la-glass-control-blur)) saturate(var(--la-glass-saturation));
  --la-glass-content-blur:10px;
  --la-glass-saturation:110%;
  --la-glass-navigation:linear-gradient(135deg,#ffffffcc,#faf9f6a8);
@@ -306,3 +309,16 @@
 
 /* Material variants stay in this token source at every viewport. */
 @media(max-width:760px){.la-site{--la-surface-radius:20px;--la-surface-inner-radius:12px;--la-card-inset:8px;--la-card-copy-inset:10px;--la-glass-content-blur:6px;--la-glass-navigation-blur:20px;--la-glass-control-blur:8px;--la-navigation-offset:8px;--la-navigation-padding:12px;--la-navigation-radius:20px}}
+
+/* A shared low-cost material profile for the same legacy iOS path as native cards. */
+html[data-la-performance=lite] .la-site{
+ --la-glass-content-filter:none;
+ --la-glass-control-filter:none;
+ --la-glass-navigation-blur:8px;
+ --la-glass-saturation:100%;
+ --la-glass-gradient:linear-gradient(145deg,#fffffff2,#faf9f6ed);
+ --la-glass-shadow:0 4px 14px -10px #2b251d35,inset 0 1px 0 #ffffff;
+ --la-glass-navigation-shadow:0 5px 16px -12px #2b251d45,inset 0 1px 0 #ffffff;
+ --la-glass-control-shadow:inset 0 1px 0 #ffffff;
+ --la-photo-shadow:0 8px 18px -12px #2b251d55;
+}

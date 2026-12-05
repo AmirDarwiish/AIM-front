@@ -5,7 +5,7 @@ import {useEffect, useRef, type ReactNode, type PointerEvent} from 'react';
 export default function ProjectPhotoScene({children}:{children:ReactNode}) {
  const scene=useRef<HTMLDivElement>(null),pointerFrame=useRef(0);
  useEffect(()=>{
-  const root=scene.current;if(!root)return;
+  const root=scene.current;if(!root||(window as Window & {__laLegacyCards?:boolean}).__laLegacyCards)return;
   const media=window.matchMedia('(prefers-reduced-motion: reduce)');
   let visible=false,scrollFrame=0;
   function reset(){root!.style.removeProperty('--la-photo-turn-x');root!.style.removeProperty('--la-photo-turn-y');root!.style.removeProperty('--la-photo-scroll')}

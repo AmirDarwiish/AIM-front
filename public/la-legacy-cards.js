@@ -18,15 +18,17 @@
   var dots = root.querySelectorAll(project ? '.la-work-progress button' : '.la-mobile-card-dots button');
   if (!track || !cards || !dots.length) return;
   root._laCardsBound = true; bound.push(root);
-  var en = root.getAttribute('dir') !== 'rtl', selected = 0, frame = 0, timer = 0, resume = 0, held = false;
+  var en = root.getAttribute('dir') !== 'rtl', selected = -1, snaps = null, frame = 0, timer = 0, resume = 0, held = false;
   function max() { return Math.max(0, track.scrollWidth - track.clientWidth); }
   function logical() { var raw = track.scrollLeft, m = max(); return Math.max(0, Math.min(m, en ? raw : rtlMode() === 'negative' ? -raw : rtlMode() === 'descending' ? m - raw : raw)); }
   function target(i) { var a = track.getBoundingClientRect(), b = cards.children[i].getBoundingClientRect(); return Math.max(0, Math.min(max(), logical() + (en ? b.left - a.left : a.right - b.right))); }
   function paint() {
    frame = 0;
    if (!window.matchMedia('(max-width:760px)').matches) return;
-   var at = logical(), distance = Infinity, i;
-   for (i = 0; i < dots.length; i++) { var d = Math.abs(target(i) - at); if (d < distance) { selected = i; distance = d; } }
+   if (!snaps) { snaps = []; for (var n = 0; n < dots.length; n++) snaps.push(target(n)); }
+   var at = logical(), distance = Infinity, next = 0, i;
+   for (i = 0; i < dots.length; i++) { var d = Math.abs(snaps[i] - at); if (d < distance) { next = i; distance = d; } }
+   if (next === selected) return; selected = next;
    for (i = 0; i < dots.length; i++) { if (i === selected) dots[i].setAttribute('aria-current', 'true'); else dots[i].removeAttribute('aria-current'); if (project) cards.children[i].setAttribute('data-active', String(i === selected)); }
   }
   function requestPaint() { if (!frame) frame = window.requestAnimationFrame(paint); }
@@ -52,7 +54,7 @@
   }
   var observer; if (window.IntersectionObserver) { observer = new IntersectionObserver(function () { schedule(); }); observer.observe(root); }
   document.addEventListener('visibilitychange', schedule);
-  function resize() { requestPaint(); schedule(); }
+  function resize() { snaps = null; requestPaint(); schedule(); }
   window.addEventListener('resize', resize, {passive:true});
   root._laCardsDispose = function () { window.clearTimeout(timer); window.cancelAnimationFrame(frame); if (observer) observer.disconnect(); document.removeEventListener('visibilitychange', schedule); window.removeEventListener('resize', resize); }; 
   root.addEventListener('touchend', schedule, {passive:true}); root.addEventListener('touchcancel', schedule, {passive:true});

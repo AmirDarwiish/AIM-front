@@ -7,8 +7,8 @@
  border:var(--la-glass-border);
  border-radius:var(--la-surface-radius);
  box-shadow:var(--la-glass-shadow);
- -webkit-backdrop-filter:blur(var(--la-glass-content-blur)) saturate(var(--la-glass-saturation));
- backdrop-filter:blur(var(--la-glass-content-blur)) saturate(var(--la-glass-saturation));
+ -webkit-backdrop-filter:var(--la-glass-content-filter);
+ backdrop-filter:var(--la-glass-content-filter);
  transition:box-shadow var(--la-motion-fast),border-color var(--la-motion-fast);
 }
 .la-site .la-project-card{padding:var(--la-card-inset);overflow:hidden}
@@ -24,8 +24,8 @@
  border:var(--la-glass-border);
  border-radius:var(--la-navigation-radius);
  box-shadow:var(--la-glass-navigation-shadow);
- -webkit-backdrop-filter:blur(var(--la-glass-navigation-blur)) saturate(var(--la-glass-saturation));
- backdrop-filter:blur(var(--la-glass-navigation-blur)) saturate(var(--la-glass-saturation));
+ -webkit-backdrop-filter:var(--la-glass-navigation-filter);
+ backdrop-filter:var(--la-glass-navigation-filter);
 }
 .la-site .la-header,.la-site .la-header.is-scrolled{top:var(--la-navigation-offset);margin:var(--la-navigation-offset) var(--la-gutter) 0;padding-inline:var(--la-navigation-padding)}
 .la-site .la-nav.is-open{border-radius:var(--la-surface-radius)}
@@ -37,8 +37,8 @@
  border-radius:var(--la-control-radius);
  box-shadow:var(--la-glass-control-shadow);
  color:var(--la-ink);
- -webkit-backdrop-filter:blur(var(--la-glass-control-blur)) saturate(var(--la-glass-saturation));
- backdrop-filter:blur(var(--la-glass-control-blur)) saturate(var(--la-glass-saturation));
+ -webkit-backdrop-filter:var(--la-glass-control-filter);
+ backdrop-filter:var(--la-glass-control-filter);
  transition:background var(--la-motion-fast),box-shadow var(--la-motion-fast);
 }
 .la-site .la-menu{background:var(--la-glass-control)}
