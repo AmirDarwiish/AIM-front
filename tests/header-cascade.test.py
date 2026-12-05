@@ -28,7 +28,7 @@ def cascade(width, lang, scrolled, menu_open):
        <nav class="la-nav {'is-open' if menu_open else ''}"><a>Home</a><a class="la-nav-contact">Start a project</a></nav>
        <div class="la-header-actions"><a class="la-language">EN</a><a class="la-contact-link">Start a project</a><button class="la-menu"/></div>
       </header>
-      <main><section class="la-hero"><a class="la-button">Projects</a></section></main>
+      <main><section class="la-hero"><a class="la-button">Projects</a></section><section class="la-guides-section"><div class="la-home-guide-list"><a class="la-home-guide-row"><span class="la-home-guide-icon"/><div><h3>Guide</h3></div></a></div></section></main>
     </div>'''
     tree = cssselect2.ElementWrapper.from_html_root(etree.fromstring(html))
     matcher = cssselect2.Matcher()
@@ -38,7 +38,7 @@ def cascade(width, lang, scrolled, menu_open):
                 if rule.lower_at_keyword == 'media' and media_matches(tinycss2.serialize(rule.prelude), width):
                     add(tinycss2.parse_rule_list(rule.content, skip_whitespace=True, skip_comments=True))
             elif rule.type == 'qualified-rule':
-                declarations = [(d.lower_name, tinycss2.serialize(d.value).strip(), d.important) for d in tinycss2.parse_declaration_list(rule.content) if d.type == 'declaration' and d.lower_name in ['display','height','min-height','background','color']]
+                declarations = [(d.lower_name, tinycss2.serialize(d.value).strip(), d.important) for d in tinycss2.parse_declaration_list(rule.content) if d.type == 'declaration' and d.lower_name in ['display','height','min-height','background','color','grid-template-columns']]
                 if not declarations:
                     continue
                 try:
@@ -73,6 +73,9 @@ for lang in ['ar','en']:
                 if width <= 980:
                     assert styles['la-header']['height'] == 'var(--la-header-mobile-height)'
                     assert styles['la-nav']['display'] == ('flex' if menu_open else 'none')
+                assert styles['la-home-guide-list']['display'] == 'grid', (width,lang,'guide index layout')
+                assert styles['la-home-guide-row']['display'] == 'grid', (width,lang,'guide card layout')
+                assert styles['la-home-guide-list']['grid-template-columns'] == ('minmax(0,1fr)' if width<=760 else 'repeat(3,minmax(0,1fr))'), (width,lang,'guide columns')
                 assert styles['la-button']['display'] == 'inline-flex'
                 assert styles['la-brand-image']['display'] == 'inline-grid'
-print('PASS: compact header controls, visible inline brand, mobile menu and scrolled states; both languages at 10 widths.')
+print('PASS: compact header controls, visible inline brand, mobile menu, scrolled states and standalone guide layout; both languages at 10 widths.')
