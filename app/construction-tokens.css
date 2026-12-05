@@ -237,3 +237,9 @@
  .la-site .la-header .la-nav.is-open a[aria-current=page]{background:transparent;box-shadow:none;border:0;border-inline-start:var(--la-nav-current-mark) solid var(--la-home-accent);color:var(--la-ink)}
  .la-site .la-header .la-nav.is-open a:focus-visible{outline-offset:calc(var(--la-nav-focus-offset)*-1)}
 }
+
+/* Hero dimensions follow the same responsive token source as the rest of the site. */
+@media(min-width:901px) and (max-width:1100px){.la-site{--la-hero-title-size:29px;--la-hero-panel-inset:18px}}
+@media(max-width:900px){.la-site{--la-hero-title-size:clamp(28px,6.3vw,38px);--la-hero-panel-inset:20px}}
+@media(max-width:480px){.la-site{--la-hero-title-size:clamp(23px,6.7vw,31px);--la-hero-panel-inset:15px;--la-photo-shadow:0 16px 30px -18px #14291d50,0 4px 10px -7px #14291d20;--la-photo-radius:7px}}
+@media(max-width:359px){.la-site{--la-hero-panel-inset:12px}}
