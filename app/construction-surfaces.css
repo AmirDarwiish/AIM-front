@@ -30,7 +30,7 @@
 .la-site .la-nav.is-open{border-radius:var(--la-surface-radius)}
 
 /* Floating controls share the edge highlight, while primary actions keep a solid emphasis. */
-.la-site :is(.la-work-arrows button,.la-menu,.la-language,.la-portfolio-link,.la-faq-toggle,.la-service-work-link,.la-pagination a,.la-comparison-tabs button,.la-service-tags a,.la-carousel-controls button,.la-media-dialog-heading button){
+.la-site :is(.la-menu,.la-language,.la-portfolio-link,.la-faq-toggle,.la-service-work-link,.la-pagination a,.la-comparison-tabs button,.la-service-tags a,.la-carousel-controls button,.la-media-dialog-heading button){
  background:var(--la-glass-control);
  border:var(--la-glass-border);
  border-radius:var(--la-control-radius);
@@ -40,20 +40,19 @@
  backdrop-filter:blur(var(--la-glass-control-blur)) saturate(var(--la-glass-saturation));
  transition:background var(--la-motion-fast),box-shadow var(--la-motion-fast);
 }
-.la-site .la-work-arrows button{border-radius:var(--la-radius-round)}
 .la-site .la-menu{background:var(--la-glass-control)}
 .la-site .la-portfolio-link .la-portfolio-symbol{border-color:var(--la-glass-edge);color:var(--la-ink)}
 .la-site .la-faq-list details[open] .la-faq-toggle,.la-site .la-comparison-tabs button[aria-pressed=true]{background:var(--la-action-background);color:var(--la-action-on-primary)}
 .la-site .la-site-films .la-carousel-controls button{color:var(--la-ink)}
 .la-site .la-home-action-disc,.la-site .la-home-guide-icon{border-radius:var(--la-control-radius)}
-.la-site .la-project-sequence{border-radius:var(--la-radius-detail)}
 @media(hover:hover) and (pointer:fine){
  .la-site :is(.la-project-card,.la-home-service-card,.la-guide-grid article,.la-home-guide-row,.la-services-catalogue article):hover{border-color:var(--la-glass-hover-edge);box-shadow:var(--la-glass-hover-shadow)}
- .la-site :is(.la-work-arrows button,.la-menu,.la-language,.la-portfolio-link,.la-service-work-link,.la-pagination a,.la-service-tags a):hover:not(:disabled){background:var(--la-glass-control-hover);color:var(--la-ink);box-shadow:var(--la-glass-control-shadow)}
+ .la-site :is(.la-menu,.la-language,.la-portfolio-link,.la-service-work-link,.la-pagination a,.la-service-tags a):hover:not(:disabled){background:var(--la-glass-control-hover);color:var(--la-ink);box-shadow:var(--la-glass-control-shadow)}
 }
 .la-site :is(button:disabled,[aria-disabled=true]){box-shadow:none}
 @media(max-width:980px){
  .la-site .la-header,.la-site .la-header.is-scrolled{margin-inline:var(--la-navigation-mobile-gutter);padding-inline:var(--la-navigation-padding)}
+ .la-site .la-header .la-language{background:transparent;border-color:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
  .la-site{--la-glass-gradient:var(--la-glass-solid);--la-glass-navigation:var(--la-glass-solid);--la-glass-control:var(--la-glass-solid)}
@@ -65,5 +64,5 @@
  .la-site{--la-glass-gradient:Canvas;--la-glass-navigation:Canvas;--la-glass-control:Canvas;--la-glass-border:1px solid CanvasText;--la-glass-shadow:none;--la-glass-navigation-shadow:none;--la-glass-control-shadow:none}
 }
 @media(prefers-reduced-motion:reduce){
- .la-site :is(.la-project-card,.la-home-service-card,.la-home-guide-row,.la-menu,.la-language,.la-portfolio-link,.la-work-arrows button){transition:none}
+ .la-site :is(.la-project-card,.la-home-service-card,.la-home-guide-row,.la-menu,.la-language,.la-portfolio-link){transition:none}
 }

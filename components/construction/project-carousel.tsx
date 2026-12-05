@@ -2,7 +2,6 @@
 
 import {useCallback,useEffect,useId,useRef,useSyncExternalStore,type ReactNode} from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
-import {ArrowLeft,ArrowRight} from 'lucide-react';
 import type {Lang} from '@/lib/public-api';
 
 type Props={children:ReactNode;count:number;label:string;lang:Lang};
@@ -21,9 +20,8 @@ function ProjectTrack({children,count,label,lang}:Props){
   api.on('select',notify).on('reInit',notify);
   return()=>{api.off('select',notify).off('reInit',notify)};
  },[api]);
- const read=useCallback(()=>api?`${api.selectedScrollSnap()}:${Number(api.canScrollPrev())}:${Number(api.canScrollNext())}`:`0:0:${Number(count>1)}`,[api,count]);
- const snapshot=useSyncExternalStore(subscribe,read,()=>`0:0:${Number(count>1)}`);
- const [selected,previous,next]=snapshot.split(':').map(Number);
+ const read=useCallback(()=>api?.selectedScrollSnap()??0,[api]);
+ const selected=useSyncExternalStore(subscribe,read,()=>0);
  useEffect(()=>{
   const media=window.matchMedia('(prefers-reduced-motion:reduce)');
   const update=()=>{reduced.current=media.matches};update();
@@ -45,12 +43,7 @@ function ProjectTrack({children,count,label,lang}:Props){
    }
   }}>{children}</div>
   {count>1&&<div className="la-work-navigation">
-   <span className="la-work-counter" aria-live="polite" aria-atomic="true"><span className="la-work-sr-only">{en?'Project':'المشروع'} </span><b>{String(selected+1).padStart(2,'0')}</b><span aria-hidden="true">/</span><span>{String(count).padStart(2,'0')}</span></span>
-   <div className="la-work-progress" aria-label={en?'Choose a project':'اختر مشروعًا'}>{Array.from({length:count},(_,index)=><button key={index} type="button" aria-label={`${en?'Show project':'عرض المشروع'} ${index+1}`} aria-current={selected===index?'true':undefined} onClick={()=>api?.scrollTo(index,reduced.current)}><span/></button>)}</div>
-   <div className="la-work-arrows">
-    <button type="button" aria-label={en?'Previous project':'المشروع السابق'} aria-controls={id} disabled={!previous} onClick={()=>move(false)}>{en?<ArrowLeft/>:<ArrowRight/>}</button>
-    <button type="button" aria-label={en?'Next project':'المشروع التالي'} aria-controls={id} disabled={!next} onClick={()=>move(true)}>{en?<ArrowRight/>:<ArrowLeft/>}</button>
-   </div>
+   <div className="la-work-progress" aria-label={en?'Choose a project':'اختر مشروعًا'}>{Array.from({length:count},(_,index)=><button key={index} type="button" aria-label={`${en?'Show project':'عرض المشروع'} ${index+1}`} aria-current={selected===index?'true':undefined} aria-controls={id} onClick={()=>api?.scrollTo(index,reduced.current)}><span/></button>)}</div>
   </div>}
  </div>;
 }
