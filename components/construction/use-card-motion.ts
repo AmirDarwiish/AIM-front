@@ -21,7 +21,7 @@ export function useCardMotion(count:number,en:boolean,enabled=true){
 
  },[en]);
  useEffect(()=>{
-  const node=track.current;if(!node)return;
+  const node=track.current;if(!node||(window as Window & {__laLegacyCards?:boolean}).__laLegacyCards)return;
   const media=window.matchMedia('(max-width:760px)');
   const resize=()=>setMobile(media.matches);resize();
   if(media.addEventListener)media.addEventListener('change',resize);else media.addListener(resize);
@@ -38,7 +38,7 @@ export function useCardMotion(count:number,en:boolean,enabled=true){
   return()=>{node.removeEventListener('scroll',scroll);node.removeEventListener('touchend',scroll);window.removeEventListener('resize',scroll);cancelAnimationFrame(frame);if(media.removeEventListener)media.removeEventListener('change',resize);else media.removeListener(resize)};
  },[en,count]);
  useEffect(()=>{
-  const node=root.current;if(!node||!enabled||count<2)return;
+  const node=root.current;if((window as Window & {__laLegacyCards?:boolean}).__laLegacyCards||!node||!enabled||count<2)return;
   const reduced=window.matchMedia('(prefers-reduced-motion:reduce)');let visible=false,timer:number|undefined;
   const clear=()=>{window.clearTimeout(timer);timer=undefined};
   const schedule=()=>{clear();if(!visible||document.hidden||reduced.matches||!window.matchMedia('(max-width:760px)').matches)return;timer=window.setTimeout(()=>{if(!touching.current&&Date.now()>=resume.current&&!node.contains(document.activeElement))move((index.current+1)%count);schedule()},CARD_MOTION.interval)};
