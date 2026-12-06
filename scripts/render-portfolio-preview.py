@@ -19,7 +19,7 @@ with fitz.open(ROOT / 'public/documents/LA-Construction-Portfolio.pdf') as doc:
         name = f'page-{index + 1:02}.webp'
         Image.frombytes('RGB', [pix.width, pix.height], pix.samples).save(
             DEST / name, 'WEBP', quality=88, method=6)
-        pages.append({'src': f'/documents/portfolio-v3/{name}',
+        pages.append({'src': f'/documents/portfolio-v3/{name}?v=4',
                       'width': pix.width, 'height': pix.height})
 (ROOT / 'lib/portfolio-pages.json').write_text(json.dumps(pages, indent=2) + '\n')
 print(f'Rendered {len(pages)} portfolio pages')

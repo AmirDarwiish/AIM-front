@@ -327,7 +327,7 @@ begin('04 / SELECTED WORK','portfolio','سابقة الأعمال',True)
 eng_grid(M,100,CW,126,20,True)
 display('من أرض الواقع\nإلى تفاصيل التنفيذ',W-M,113,30,'#ffffff')
 body('أعمال إنشائية وتشطيبات داخلية وتجهيزات تخصصية، تعرض مراحل التنفيذ وطبيعة الأعمال المنفّذة بالمواقع.',M,255,CW,13.5,'#cbd2d4')
-entries=[('الأمير','الإنشاء والمباني والهياكل المعدنية','al-amir',6),('بيورتي','الأعمال الخرسانية وتسلسل التنفيذ','purity',8),('شقة AP','المحارة وتجهيز الأسطح والتأسيس','ap-apartment',10),('مبنى M السكني','الهيكل الخرساني والمباني والواجهات','m-residential-building',11),('أعمال MEP','التمديدات الداخلية والشبكات الخارجية','mep-site-works',12)]
+entries=[('الأمير','الإنشاء والمباني والهياكل المعدنية','al-amir',6),('بيورتي','الأعمال الخرسانية وتسلسل التنفيذ','purity',8),('شقة سكنية بمدينة السادات','المحارة وتجهيز الأسطح والتأسيس','ap-apartment',10),('قطعة ٥٤ منطقة الأكثر تميزًا مدينة السادات','الهيكل الخرساني والمباني والواجهات','m-residential-building',11),('أعمال MEP','التمديدات الداخلية والشبكات الخارجية','mep-site-works',12)]
 for i,(title,copy,slug,num) in enumerate(entries):
     y=357+i*72
     en(f'{num:02}',M,y+1,28,'Helvetica','#a7b4b9')
@@ -387,8 +387,8 @@ body('تتنوّع الأعمال الظاهرة بين تجهيز العناص�
 worklink('purity');end()
 
 # 10 | Apartment: first fix and plastering, with no finished-interior claim.
-begin('PROJECT 03 / AP APARTMENT','ap-apartment','شقة AP')
-section_tag('03','شقة AP | تشطيبات داخلية')
+begin('PROJECT 03 / SADAT CITY APARTMENT','ap-apartment','شقة سكنية بمدينة السادات')
+section_tag('03','شقة سكنية بمدينة السادات | تشطيبات داخلية')
 display('تهيئة الأسطح\nأساس التشطيب',W-M,149,28)
 photo('ap-4',M,287,281,332,focus=(.45,.45))
 photo('ap-11',M+298,287,CW-298,169)
@@ -400,8 +400,8 @@ body('تسبق هذه المرحلة الدهانات والتشطيبات ال�
 worklink('ap-apartment');end()
 
 # 11 | M: one large elevation, avoiding repetitive near-identical thumbnails.
-begin('PROJECT 04 / M BUILDING','m-residential-building','مبنى M السكني')
-section_tag('04','أعمال إنشائية ومبانٍ')
+begin('PROJECT 04 / PLOT 54 / SADAT CITY','m-residential-building','قطعة ٥٤ منطقة الأكثر تميزًا مدينة السادات')
+section_tag('04','قطعة ٥٤ منطقة الأكثر تميزًا مدينة السادات')
 display('مبنى سكني\nفي مرحلة التكوين',W-M,147,27)
 photo('m-3',0,275,W,327,focus=(.48,.45))
 caption('الهيكل الخرساني والمباني والشرفات قبل التشطيبات الخارجية',M,614,CW)

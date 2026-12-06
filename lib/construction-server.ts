@@ -1,3 +1,4 @@
+import {renameProjectText} from './project-names';
 import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
 import { apiBase } from './admin-server';
@@ -16,12 +17,16 @@ export async function publicData<T>(path:string):Promise<T>{
  // One published identity across cards, detail pages, metadata and cached CMS media.
  if(/^projects(?:\?|\/|$)/.test(path)){
   const published=data as ProjectPage & Project;
-  const rename=(project:Project):Project=>project.slug==='ap-apartment'?{
-   ...project,title:new URLSearchParams(path.split('?')[1]).get('lang')==='en'?'Residential Apartment in Sadat City':'شقة سكنية بمدينة السادات',
-   description:project.description?.replaceAll('شقة AP','شقة سكنية بمدينة السادات').replaceAll('AP Apartment','Residential Apartment in Sadat City'),
-   assets:project.assets?.map(asset=>({...asset,caption:asset.caption?.replaceAll('شقة AP','شقة سكنية بمدينة السادات').replaceAll('AP Apartment','Residential Apartment in Sadat City')})),
-  }:project;
+  const en=new URLSearchParams(path.split('?')[1]).get('lang')==='en';
+  const rename=(project:Project):Project=>{
+   const title=project.slug==='ap-apartment'?(en?'Residential Apartment in Sadat City':'شقة سكنية بمدينة السادات'):project.slug==='m-residential-building'?(en?'Plot 54, Most Distinguished Area, Sadat City':'قطعة ٥٤ منطقة الأكثر تميزًا مدينة السادات'):project.title;
+   return {...project,title,description:renameProjectText(project.description),summary:renameProjectText(project.summary),assets:project.assets?.map(asset=>({...asset,caption:renameProjectText(asset.caption)}))};
+  };
   return (Array.isArray(published.items)?{...published,items:published.items.map(rename)}:rename(published)) as T;
+ }
+ if(/^website\/home(?:\?|$)/.test(path)){
+  const home=data as SiteContent;
+  return {...home,sections:(home.sections||[]).map(section=>({...section,description:renameProjectText(section.description),items:section.items.map(item=>({...item,description:renameProjectText(item.description)}))}))} as T;
  }
  return data as T;
 }

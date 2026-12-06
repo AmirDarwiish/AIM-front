@@ -368,11 +368,11 @@ export const caseStudies:Record<string,CaseStudy>={
   "m-residential-building": {
     "ar": {
       "summary": "هيكل خرساني ومبانٍ بالطوب الأحمر لمبنى متعدد الطوابق، مع بروزات الشرفات وفتحات الواجهات قبل المحارة.",
-      "description": "تُظهر صور مبنى M السكني الهيكل الخرساني وحوائط الطوب الأحمر في واجهات مبنى متعدد الطوابق. ويمكن قراءة توزيع النوافذ والشرفات من خلال الفتحات والبلاطات البارزة في أكثر من زاوية.\n\nالصور مأخوذة قبل المحارة والتشطيبات الخارجية، وتسمح بمتابعة تفاصيل التقاء الحوائط بالعناصر الخرسانية وتكوين الواجهات في هذه المرحلة."
+      "description": "تُظهر صور قطعة ٥٤ منطقة الأكثر تميزًا مدينة السادات الهيكل الخرساني وحوائط الطوب الأحمر في واجهات مبنى متعدد الطوابق. ويمكن قراءة توزيع النوافذ والشرفات من خلال الفتحات والبلاطات البارزة في أكثر من زاوية.\n\nالصور مأخوذة قبل المحارة والتشطيبات الخارجية، وتسمح بمتابعة تفاصيل التقاء الحوائط بالعناصر الخرسانية وتكوين الواجهات في هذه المرحلة."
     },
     "en": {
       "summary": "Concrete frame and red-brick masonry in a multi-storey building, with projecting balconies and facade openings before plastering.",
-      "description": "M Residential Building is shown with its concrete frame and red-brick external walls. Window and balcony positions can be read through the facade openings and projecting slabs across several views.\n\nThe photographs precede plastering and external finishes. The views allow the masonry-to-concrete interfaces and facade form to be read at this construction stage."
+      "description": "Plot 54, Most Distinguished Area, Sadat City is shown with its concrete frame and red-brick external walls. Window and balcony positions can be read through the facade openings and projecting slabs across several views.\n\nThe photographs precede plastering and external finishes. The views allow the masonry-to-concrete interfaces and facade form to be read at this construction stage."
     },
     "groups": [
       {
