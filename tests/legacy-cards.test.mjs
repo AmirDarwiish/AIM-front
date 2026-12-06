@@ -13,7 +13,7 @@ for(const en of [true,false])for(const project of [true,false]){
  const scrollEvents={};
  const track={scrollWidth:810,clientWidth:300,get scrollLeft(){return raw},set scrollLeft(v){raw=en?Math.max(0,Math.min(510,v)):Math.max(-510,Math.min(0,v))},getBoundingClientRect:()=>({left:0,right:300}),addEventListener(n,fn){scrollEvents[n]=fn},children:cards.children};
  const root={classList:{contains:()=>project},getAttribute:()=>en?'ltr':'rtl',querySelector:q=>q==='.la-featured-grid'?cards:track,querySelectorAll:()=>dots,addEventListener(){},contains:()=>false,getBoundingClientRect:()=>({top:0,bottom:250})};
- const doc={readyState:'complete',hidden:true,activeElement:null,querySelectorAll:()=>[root],documentElement:{contains:()=>true},addEventListener(){},createElement(){let value=0;return{style:{},appendChild(){},get scrollLeft(){return value},set scrollLeft(v){value=Math.min(0,v)},parentNode:{removeChild(){}}}},body:{appendChild(){}}};
+ const doc={readyState:'complete',hidden:true,activeElement:null,querySelectorAll:q=>q==='[data-document-source]'?[]:[root],documentElement:{contains:()=>true},addEventListener(){},createElement(){let value=0;return{style:{},appendChild(){},get scrollLeft(){return value},set scrollLeft(v){value=Math.min(0,v)},parentNode:{removeChild(){}}}},body:{appendChild(){}}};
  const win={__laLegacyCards:true,innerHeight:600,matchMedia:()=>({matches:true}),requestAnimationFrame:fn=>{frames.push(fn);return frames.length},clearTimeout(){},setTimeout(){throw Error('hidden page must not start timer')},addEventListener(){}};
  vm.runInNewContext(script,{window:win,document:doc,Date,Math,String});
  dots[2].events.click({preventDefault(){},stopImmediatePropagation(){}});while(frames.length)frames.shift()();
@@ -22,3 +22,16 @@ for(const en of [true,false])for(const project of [true,false]){
  dots[0].events.click({preventDefault(){},stopImmediatePropagation(){}});while(frames.length)frames.shift()();assert.equal(Math.abs(raw),0);assert.equal(dots[0].attrs['aria-current'],'true');
 }
 console.log('PASS: legacy-only bootstrap and native dot clicks/selection for services and projects in AR/EN without React.');
+// Actual document recovery script: optimized failure -> original failure -> retry -> success.
+{
+ const image={src:'/_next/image?url=page.webp',complete:true,naturalWidth:0,events:{},addEventListener(n,fn){this.events[n]=fn},removeAttribute(n){this.removed=n}};
+ const retry={events:{},addEventListener(n,fn){this.events[n]=fn}};
+ const sheet={attrs:{},querySelector:q=>q==='img'?image:retry,getAttribute:()=>'/documents/portfolio-v3/page-01.webp?v=4',setAttribute(k,v){this.attrs[k]=v}};
+ const doc={readyState:'complete',documentElement:{contains:()=>true},querySelectorAll:q=>q==='[data-document-source]'?[sheet]:[],body:{}};
+ vm.runInNewContext(script,{window:{__laLegacyCards:true},document:doc,Date});
+ assert.equal(sheet.attrs['data-document-state'],'loading');assert.equal(image.removed,'srcset');assert.match(image.src,/^\/documents\//);
+ image.events.error();assert.equal(sheet.attrs['data-document-state'],'error');
+ retry.events.click({preventDefault(){},stopImmediatePropagation(){}});assert.equal(sheet.attrs['data-document-state'],'loading');assert.match(image.src,/la_retry=/);
+ image.events.load();assert.equal(sheet.attrs['data-document-state'],'ready');
+}
+console.log('PASS: document loading, original-image recovery, failure placeholder and retry without React.');

@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
     "/portfolio/download": ["./public/documents/LA-Construction-Portfolio.pdf"],
   },
   images: {
+    localPatterns: IMAGE_CONFIG.localPatterns,
     remotePatterns: IMAGE_CONFIG.remotePatterns,
     deviceSizes: IMAGE_CONFIG.deviceSizes,
     imageSizes: IMAGE_CONFIG.imageSizes,

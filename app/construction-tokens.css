@@ -31,6 +31,7 @@
  --la-wa-highlight:var(--la-brand-white);
  --la-glass-edge:#b5a79780;
  --la-glass-hover-edge:#b5a797d9;
+ --la-document-fallback-width:240px;
  --la-glass-content-filter:blur(var(--la-glass-content-blur)) saturate(var(--la-glass-saturation));
  --la-glass-navigation-filter:blur(var(--la-glass-navigation-blur)) saturate(var(--la-glass-saturation));
  --la-glass-control-filter:blur(var(--la-glass-control-blur)) saturate(var(--la-glass-saturation));

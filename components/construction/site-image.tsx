@@ -3,7 +3,7 @@ import Image,{getImageProps,type ImageProps} from 'next/image';
 import {useState} from 'react';
 import {IMAGE_CONFIG,canOptimizeImage,nextImageAttempt,type ImageAttempt} from '@/lib/image-config';
 
-type SiteImageProps=ImageProps&{mobileSrc?:string;fallbackKind?:'photo'|'brand';asPicture?:boolean};
+type SiteImageProps=ImageProps&{mobileSrc?:string;fallbackKind?:'photo'|'brand';asPicture?:boolean;onFailure?:()=>void};
 function sourceKey(src:ImageProps['src']):string{
  return typeof src==='string'?src:'default' in src?src.default.src:src.src;
 }
@@ -12,7 +12,7 @@ export function responsiveImageProps(props:ImageProps){
 }
 
 /** Inline vectors cannot fail as another network image or display a broken-image glyph. */
-function ImageFallback({brand=false,alt,width,height,className,style,fill}:Pick<SiteImageProps,'alt'|'width'|'height'|'className'|'style'|'fill'>&{brand?:boolean}){
+export function ImageFallback({brand=false,alt,width,height,className,style,fill}:Pick<SiteImageProps,'alt'|'width'|'height'|'className'|'style'|'fill'>&{brand?:boolean}){
  return <svg xmlns="http://www.w3.org/2000/svg" viewBox={brand?'0 0 100 110':'0 0 720 480'} width={width} height={height}
   className={`la-image-fallback ${className||''}`} style={{width:'100%',height:'100%',...style,...(fill?{position:'absolute' as const,inset:0}:{})}}
   role={alt?'img':undefined} aria-label={alt||undefined} aria-hidden={!alt||undefined} focusable="false" data-image-state="fallback">
@@ -26,7 +26,7 @@ function ImageFallback({brand=false,alt,width,height,className,style,fill}:Pick<
 export default function SiteImage(props:SiteImageProps){
  return <RecoverableImage key={`${sourceKey(props.src)}|${props.mobileSrc||''}|${props.fallbackKind||'photo'}`} {...props}/>;
 }
-function RecoverableImage({mobileSrc,asPicture=false,fallbackKind='photo',onError,onLoad,style,...props}:SiteImageProps){
+function RecoverableImage({mobileSrc,asPicture=false,fallbackKind='photo',onError,onLoad,onFailure,style,...props}:SiteImageProps){
  const [attempt,setAttempt]=useState<ImageAttempt>('optimized');
  const [loaded,setLoaded]=useState(false);
  const failed=attempt==='fallback';
@@ -51,7 +51,7 @@ function RecoverableImage({mobileSrc,asPicture=false,fallbackKind='photo',onErro
   onError={event=>{
    const failedSrc=event.currentTarget.currentSrc||event.currentTarget.src;
    onError?.(event);
-   setAttempt(value=>nextImageAttempt(value,failedSrc));
+   const next=nextImageAttempt(attempt,failedSrc);setAttempt(next);if(next==='fallback')onFailure?.();
   }}/>;
  if(brand)return <span className="la-brand-image" data-brand-loaded={loaded&&!failed}><ImageFallback brand alt="" width={props.width} height={props.height}/>{!failed&&image}</span>;
  if(!mobileSrc&&!asPicture)return image;

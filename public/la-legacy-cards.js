@@ -60,7 +60,24 @@
   root.addEventListener('touchend', schedule, {passive:true}); root.addEventListener('touchcancel', schedule, {passive:true});
   paint(); schedule();
  }
- function scan() { queued = false; for (var n = bound.length - 1; n >= 0; n--) if (!document.documentElement.contains(bound[n])) { bound[n]._laCardsDispose(); bound.splice(n, 1); } var roots = document.querySelectorAll('.la-mobile-cards,.la-work-carousel'); for (var i = 0; i < roots.length; i++) bind(roots[i]); }
+ function bindDocument(sheet) {
+  if (sheet._laDocumentBound) return;
+  var image = sheet.querySelector('img'), retry = sheet.querySelector('.la-document-retry');
+  if (!image) return;
+  sheet._laDocumentBound = true;
+  var original = sheet.getAttribute('data-document-source'), attemptedOriginal = false;
+  function state(value) { sheet.setAttribute('data-document-state', value); }
+  function loadOriginal(force) {
+   attemptedOriginal = true; state('loading'); image.removeAttribute('srcset');
+   image.src = original + (force ? (original.indexOf('?') < 0 ? '?' : '&') + 'la_retry=' + Date.now() : '');
+  }
+  image.addEventListener('load', function () { state('ready'); });
+  function failed() { if (!attemptedOriginal && original) loadOriginal(false); else state('error'); }
+  image.addEventListener('error', failed);
+  if (retry) retry.addEventListener('click', function (event) { event.preventDefault(); event.stopImmediatePropagation(); loadOriginal(true); }, true);
+  if (image.complete) { if (image.naturalWidth > 0) state('ready'); else failed(); }
+ }
+ function scan() { queued = false; for (var n = bound.length - 1; n >= 0; n--) if (!document.documentElement.contains(bound[n])) { bound[n]._laCardsDispose(); bound.splice(n, 1); } var roots = document.querySelectorAll('.la-mobile-cards,.la-work-carousel'); for (var i = 0; i < roots.length; i++) bind(roots[i]); var sheets = document.querySelectorAll('[data-document-source]'); for (var j = 0; j < sheets.length; j++) bindDocument(sheets[j]); }
  function init() { scan(); if (window.MutationObserver) new MutationObserver(function () { if (!queued) { queued = true; window.requestAnimationFrame(scan); } }).observe(document.body, {childList:true,subtree:true}); }
  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

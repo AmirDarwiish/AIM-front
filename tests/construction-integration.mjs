@@ -60,6 +60,8 @@ try{
  {const missing=await fetch(origin+'/projects/missing');const body=await missing.text();assert.ok(missing.status===404||body.includes('noindex'),'missing streamed routes must remain non-indexable');}
 
  const robots=await (await fetch(origin+'/robots.txt')).text();assert.ok(robots.includes('Sitemap: https://la-construction.online/sitemap.xml'));assert.ok(robots.includes('Disallow: /admin'));
+ for(const lang of ['ar','en']){const r=await fetch(`${origin}/portfolio?lang=${lang}`);assert.equal(r.status,200);const h=await r.text();assert.equal((h.match(/data-document-state="loading"/g)||[]).length,14,logs);assert.ok(h.includes('la-document-retry'));assert.ok(h.includes('la-document-error'));assert.ok(h.includes('la-document-loading'));}
+ {const r=await fetch(`${origin}/_next/image?url=${encodeURIComponent('/documents/portfolio-v3/page-01.webp?v=4')}&w=360&q=90`,{headers:{Accept:'image/webp'}});assert.equal(r.status,200,'versioned document preview is accepted by the shared optimizer');assert.match(r.headers.get('content-type'),/^image\//);}
  const sitemap=await (await fetch(origin+'/sitemap.xml')).text();assert.ok(sitemap.includes('https://la-construction.online/services/41'));assert.ok(sitemap.includes('/projects/fixture-villa'));assert.ok(sitemap.includes('hreflang="en"'));assert.ok(sitemap.includes('/guides/finishing-cost-checklist'));
  assert.ok(home.includes('rel="canonical" href="https://la-construction.online/?lang=en"'));assert.ok(home.includes('application/ld+json'));assert.ok(home.includes('Request a quotation'));
  const schemas=[...home.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(x=>JSON.parse(x[1]));assert.ok(schemas.some(x=>x['@graph']?.some(n=>n['@type']==='Service'&&n.name==='Managed construction')));

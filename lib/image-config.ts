@@ -15,6 +15,7 @@ export const IMAGE_CONFIG={
  minimumCacheTTL:86400,
  mobileMedia:'(max-width:760px)',
  colors,
+ localPatterns:[{pathname:'/**',search:''},{pathname:'/documents/portfolio-v3/**'}],
  remotePatterns:[
   {protocol:'https' as const,hostname:'aim.runasp.net',pathname:'/uploads/**',search:''},
   {protocol:'https' as const,hostname:'images.pexels.com',pathname:'/photos/**'},
