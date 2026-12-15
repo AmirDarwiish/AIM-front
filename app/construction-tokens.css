@@ -56,6 +56,9 @@
  --la-work-slide-width:82%;
  --la-work-gap:32px;
  --la-work-image-ratio:16/9;
+ --la-desktop-feature-ratio:16/10;
+ --la-desktop-project-ratio:16/10;
+ --la-desktop-project-type:clamp(22px,1.9vw,28px);
  --la-work-title:clamp(28px,3.3vw,44px);
  --la-work-section-title:clamp(36px,4vw,56px);
  --la-work-control-size:44px;

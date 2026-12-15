@@ -25,6 +25,10 @@ function ProjectTrack({children,count,label,lang}:Props){
  },[api]);
  const read=useCallback(()=>api?.selectedScrollSnap()??0,[api]);
  const desktopSelected=useSyncExternalStore(subscribe,read,()=>0);
+ const readSnapCount=useCallback(()=>api?.scrollSnapList().length??count,[api,count]);
+ const desktopSnaps=useSyncExternalStore(subscribe,readSnapCount,()=>count);
+ const dotCount=motion.mobile?count:desktopSnaps;
+ const pairView=!motion.mobile&&dotCount<count;
  const selected=motion.mobile?motion.active:desktopSelected;
  useEffect(()=>{
   const media=window.matchMedia('(prefers-reduced-motion:reduce)');
@@ -46,8 +50,8 @@ function ProjectTrack({children,count,label,lang}:Props){
     event.preventDefault();move(en?event.key==='ArrowRight':event.key==='ArrowLeft');
    }
   }}>{children}</div>
-  {count>1&&<div className="la-work-navigation">
-   <div className="la-work-progress" aria-label={en?'Choose a project':'اختر مشروعًا'}>{Array.from({length:count},(_,index)=><button key={index} type="button" aria-label={`${en?'Show project':'عرض المشروع'} ${index+1}`} aria-current={selected===index?'true':undefined} aria-controls={id} onClick={()=>{motion.pause();if(motion.mobile)motion.move(index);else api?.scrollTo(index,reduced.current)}}><span/></button>)}</div>
+  {dotCount>1&&<div className="la-work-navigation">
+   <div className="la-work-progress" aria-label={en?'Choose a project':'اختر مشروعًا'}>{Array.from({length:dotCount},(_,index)=><button key={index} type="button" aria-label={`${pairView?(en?'Show projects':'عرض المشاريع'):(en?'Show project':'عرض المشروع')} ${index+1}${pairView?`–${index+2}`:''}`} aria-current={selected===index?'true':undefined} aria-controls={id} onClick={()=>{motion.pause();if(motion.mobile)motion.move(index);else api?.scrollTo(index,reduced.current)}}><span/></button>)}</div>
   </div>}
  </div>;
 }
