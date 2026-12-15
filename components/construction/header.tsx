@@ -16,6 +16,7 @@ export default function Header({ lang, logoUrl }: { lang: Lang; logoUrl?: string
   const [scrolled, setScrolled] = useState(false);
   const en = lang === 'en';
   const pathname = usePathname();
+  const showContact = pathname !== '/contact';
 
   useEffect(() => {
     captureLeadSource();
@@ -90,7 +91,7 @@ export default function Header({ lang, logoUrl }: { lang: Lang; logoUrl?: string
             {label}
           </Link>
         ))}
-        <Link className="la-nav-contact" onClick={()=>setOpen(false)} href={`/contact?lang=${lang}`}>{en ? 'Start a project' : 'ابدأ مشروعك'}</Link>
+        {showContact&&<Link className="la-nav-contact" onClick={()=>setOpen(false)} href={`/contact?lang=${lang}`}>{en ? 'Start a project' : 'ابدأ مشروعك'}</Link>}
       </nav>
       <div className="la-header-actions">
         <Link
@@ -99,9 +100,9 @@ export default function Header({ lang, logoUrl }: { lang: Lang; logoUrl?: string
           href={`${pathname}?lang=${en ? 'ar' : 'en'}`}
           aria-label={en ? 'العربية' : 'English'}
         >{en ? 'عربي' : 'EN'}</Link>
-        <Link onClick={()=>setOpen(false)} className="la-contact-link" href={`/contact?lang=${lang}`}>
+        {showContact&&<Link onClick={()=>setOpen(false)} className="la-contact-link" href={`/contact?lang=${lang}`}>
           {en ? 'Start a project' : 'ابدأ مشروعك'}
-        </Link>
+        </Link>}
         <button
           ref={menuButton}
           type="button"
