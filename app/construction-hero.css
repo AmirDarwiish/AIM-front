@@ -1,7 +1,7 @@
 /* Shared art direction and materials for the dimensional homepage hero. */
 
 .la-site .la-hero.la-hero-dimensional{display:block;min-height:0;padding:26px var(--la-gutter) 34px;background:var(--la-hero-paper);color:var(--la-ink);isolation:isolate}
-.la-hero-dimensional .la-hero-composition{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.12fr);align-items:center;gap:clamp(24px,3vw,48px);max-width:1320px;margin:auto}
+.la-hero-dimensional .la-hero-composition{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.12fr);align-items:center;gap:var(--la-hero-side-gap);max-width:var(--la-content-max);margin:auto}
 .la-site .la-hero-dimensional .la-hero-copy{width:100%;padding:0;margin:0;min-width:0}
 .la-hero-dimensional .la-hero-text{position:relative;max-width:560px;padding:var(--la-hero-panel-inset);padding-top:calc(var(--la-hero-panel-inset) + 12px);isolation:isolate;}
 
@@ -44,6 +44,11 @@
 @keyframes la-photo-arrive{from{opacity:0;transform:translate3d(0,20px,0) scale(.975)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
 @keyframes la-photo-drift{0%,100%{translate:0 0}50%{translate:var(--la-drift-x) var(--la-drift-y)}}
 @media(hover:hover){.la-site .la-hero-dimensional .la-photo-plane:hover{box-shadow:0 30px 50px -24px rgb(var(--la-shadow-rgb) / .4),0 6px 16px -9px rgb(var(--la-shadow-rgb) / .18)}}
+@media(min-width:1101px){
+ .la-site:is([lang=ar],[lang=en]) .la-hero-dimensional h1{font-size:var(--la-hero-display-size);white-space:normal;text-wrap:balance;overflow-wrap:normal}
+ .la-site[lang=ar] .la-hero-dimensional h1{line-height:1.32;letter-spacing:normal}
+ .la-hero-dimensional .la-hero-text{max-width:none}
+}
 @media(min-width:901px) and (max-width:1100px){.la-project-photo-scene{height:420px}.la-site[lang=en] .la-hero-dimensional h1{font-size:22px}.la-site .la-hero-dimensional .la-hero-actions :is(.la-button,.la-portfolio-link){font-size:13px}}
 @media(max-width:900px){
  .la-site .la-hero.la-hero-dimensional{padding:12px 24px 26px}
