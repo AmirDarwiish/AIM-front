@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {homeSectionCopy} from '../lib/home-copy.ts';
+const section={id:1,sectionKey:'la-services',title:'Integrated Services for Your Project.',subtitle:'Our Services',description:'New copy from the dashboard',buttonText:'Custom CTA',sortOrder:2,items:[]};
+const revised=homeSectionCopy(section,'en');
+assert.equal(revised.title,'From construction to finishing');
+assert.equal(revised.subtitle,'Services');
+assert.equal(revised.description,section.description);
+assert.equal(revised.buttonText,section.buttonText);
+assert.equal(section.title,'Integrated Services for Your Project.');
+assert.equal(homeSectionCopy({...section,title:'خدمات متكاملة لمشروعك.'},'ar').title,'من الإنشاء إلى التشطيب');
+assert.equal(homeSectionCopy({...section,title:'Custom services title'},'en').title,'Custom services title');
