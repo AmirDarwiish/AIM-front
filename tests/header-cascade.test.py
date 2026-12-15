@@ -63,11 +63,11 @@ def cascade(width, lang, scrolled, menu_open):
     return result
 
 for lang in ['ar','en']:
-    for width in [320,360,390,430,760,980,1024,1100,1280,1440]:
+    for width in [320,360,390,430,760,980,981,1024,1100,1280,1440]:
         for scrolled in [False,True]:
             for menu_open in [False,True]:
                 styles = cascade(width,lang,scrolled,menu_open)
-                assert styles['la-contact-link']['display'] == ('none' if width <= 1100 else 'inline-flex'), (width,lang,styles['la-contact-link'])
+                assert styles['la-contact-link']['display'] == ('none' if width <= 980 else 'inline-flex'), (width,lang,styles['la-contact-link'])
                 assert styles['la-nav-contact']['display'] == ('flex' if width <= 980 else 'none'), (width,lang)
                 assert styles['la-menu']['display'] == ('inline-flex' if width <= 980 else 'none'), (width,lang)
                 if width <= 980:
@@ -78,4 +78,4 @@ for lang in ['ar','en']:
                 assert styles['la-home-guide-list']['grid-template-columns'] == ('minmax(0,1fr)' if width<=760 else 'repeat(3,minmax(0,1fr))'), (width,lang,'guide columns')
                 assert styles['la-button']['display'] == 'inline-flex'
                 assert styles['la-brand-image']['display'] == 'inline-grid'
-print('PASS: compact header controls, visible inline brand, mobile menu, scrolled states and standalone guide layout; both languages at 10 widths.')
+print('PASS: compact header controls, visible inline brand, mobile menu, scrolled states and standalone guide layout; both languages at 11 widths.')

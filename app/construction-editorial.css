@@ -10,7 +10,7 @@
   --la-layout-gap:clamp(24px,4vw,56px);
   background:var(--la-paper);
 }
-.la-site .la-wrap,.la-site .la-hero-copy{width:min(1280px,calc(100% - var(--la-gutter)*2))}
+.la-site .la-wrap,.la-site .la-hero-copy{width:min(var(--la-content-max),calc(100% - var(--la-gutter)*2))}
 .la-site :where(h1,h2,h3){font-weight:500;text-wrap:balance}
 .la-site h2{font-size:clamp(28px,3.2vw,44px);line-height:1.4}
 /* Arabic stays naturally shaped and aligned; never stretch glyphs to fill a line. */
@@ -192,7 +192,6 @@
 .la-site .la-media-dialog{position:fixed;top:50%;left:50%;right:auto;bottom:auto;transform:translate(-50%,-50%);margin:0}
 .la-site .la-lightbox-close,.la-site .la-lightbox>div>button{min-width:44px;min-height:44px}
 .la-site .la-nav-scrim{position:fixed;inset:0;z-index:19;background:#12171155;cursor:default}
-@media(max-width:1100px){.la-site .la-contact-link{display:none}}
 @media(max-width:980px){
  .la-site .la-header,.la-site .la-header.is-scrolled{min-height:74px;padding-block:12px;gap:14px}
  .la-site .la-header-actions{gap:12px}

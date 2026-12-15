@@ -102,7 +102,12 @@
  --la-nav-fill:var(--la-home-soft);
  --la-hero-paper:var(--la-paper);
  --la-hero-detail:var(--la-home-accent);
+ --la-content-max:1280px;
+ --la-hero-display-size:clamp(41px,4.1vw,61px);
+ --la-hero-side-gap:clamp(24px,3vw,48px);
  --la-hero-title-size:clamp(29px,2.6vw,40px);
+ --la-service-heading-width:42rem;
+ --la-whatsapp-desktop-size:60px;
  --la-hero-rule:var(--la-line);
  --la-hero-panel:var(--la-glass-gradient);
  --la-hero-panel-shadow:var(--la-glass-shadow);
