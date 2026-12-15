@@ -7,6 +7,7 @@ import { homeData, siteData } from '@/lib/construction-server';
 import Link from 'next/link';
 import ProjectPhotoScene from '@/components/construction/project-photo-scene';
 import {homeSections} from '@/lib/home-sections';
+import {homeSectionCopy} from '@/lib/home-copy';
 import {IMAGE_CONFIG} from '@/lib/image-config';
 import { imageUrl, language } from '@/lib/construction';
 import { section } from '@/lib/corporate-content';
@@ -19,7 +20,7 @@ export const dynamic='force-dynamic';
 export async function generateMetadata({searchParams}:{searchParams:Promise<{lang?:string}>}){const lang=language((await searchParams).lang),home=await siteData(lang),hero=section(home,'la-hero');return seo('/',lang,lang==='en'?'LA Construction | Construction, Renovation & Interior Finishing':'LA Construction | مقاولات وتشطيبات وتجديد',hero?.description?.slice(0,160)||(lang==='en'?'Explore construction, renovation and interior finishing services. View projects and request a project quotation.':'استكشف خدمات المقاولات والتشطيبات وتجديد المساحات، شاهد المشاريع وشاركنا تفاصيل مشروعك لطلب عرض سعر.'),'/assets/hero-drone.webp')}
 export default async function Home({searchParams}:{searchParams:Promise<{lang?:string}>}){
  const lang=language((await searchParams).lang),en=lang==='en';const {home,projects}=await homeData(lang),hero=section(home,'la-hero'),slide=home?.sliders[0];
- const sections=homeSections(home?.sections||[]);
+ const sections=homeSections(home?.sections||[]).map(section=>homeSectionCopy(section,lang));
  const coreKeys=['la-services','la-about','la-projects'];
  const core=coreKeys.flatMap(key=>sections.filter(s=>s.sectionKey===key));
  const supporting=sections.filter(s=>!coreKeys.includes(s.sectionKey));
@@ -27,7 +28,7 @@ export default async function Home({searchParams}:{searchParams:Promise<{lang?:s
  return <div className="la-site la-home" dir={en?'ltr':'rtl'} lang={lang}><a className="la-skip" href="#main">{en?'Skip to content':'انتقل للمحتوى'}</a><Header lang={lang} logoUrl={imageUrl(home?.logoUrl)}/><main id="main">{!home?<Unavailable lang={lang}/>:<>{hero&&hero.showOnHome!==false&&title&&<section className="la-hero la-hero-dimensional"><div className="la-hero-composition">
  <div className="la-hero-copy"><div className="la-hero-text">
  <h1><span>{en?'Built with precision.':'نبني بإتقان.'}</span>{' '}<span>{en?'Made to last.':'لنترك أثرًا.'}</span></h1>
- <p>{en?'From the first drawing to the final detail. Construction and finishing with engineering oversight at every step.':'مقاولات وتشطيبات بإشراف هندسي، من أول رسمة لآخر تفصيلة.'}</p>
+ <p>{en?'Construction and finishing, with engineering oversight from the first drawing to handover.':'مقاولات وتشطيبات بإشراف هندسي، من أول رسم لحد التسليم.'}</p>
  <div className="la-hero-actions"><Link className="la-button" href={`/projects?lang=${lang}`}>{en?'Explore our work':'استكشف أعمالنا'}</Link><PortfolioLink lang={lang} hero/></div>
  </div></div>
  <div className="la-hero-studio"><ProjectPhotoScene>

@@ -29,7 +29,7 @@ export function HomeProcess({lang}:{lang:Lang}){
   ['نراجع ونسلّم','نعاين الأعمال ونعالج الملاحظات حسب نطاق التعاقد.'],
  ];
  return <section className="la-home-process" aria-labelledby="la-process-title"><div className="la-wrap">
-  <div className="la-home-process-intro"><span className="la-home-kicker">{en?'A CLEAR METHOD':'منهجية واضحة'}</span><h2 id="la-process-title">{en?'From drawing to site.':'من الرسمة إلى الموقع.'}</h2><p>{en?'A coordinated sequence connects the brief, the drawings and the work on site.':'تسلسل منظم يربط احتياجك بالرسومات، ويربط الرسومات بما يُنفّذ على الأرض.'}</p><figure className="la-home-section-drawing"><FrameSection/><figcaption>{en?'From the plan to coordinated execution':'من المخطط إلى تنسيق التنفيذ'}</figcaption></figure></div>
+  <div className="la-home-process-intro"><span className="la-home-kicker">{en?'Our process':'طريقة العمل'}</span><h2 id="la-process-title">{en?'From planning to handover':'من التخطيط إلى التسليم'}</h2><p>{en?'The same team follows the drawings, coordinates the trades and checks the work on site.':'فريق واحد يتابع الرسومات، وينسّق التخصصات، ويراجع التنفيذ في الموقع.'}</p><figure className="la-home-section-drawing"><FrameSection/><figcaption>{en?'From the plan to coordinated execution':'من المخطط إلى تنسيق التنفيذ'}</figcaption></figure></div>
   <ol className="la-home-process-steps">{steps.map(([title,description],index)=>{const Icon=[MapPin,Ruler,Layers3,CheckCheck][index];return <li key={title}><span className="la-home-step" aria-hidden="true"><Icon/></span><div><h3>{title}</h3><p>{description}</p></div>{index<steps.length-1&&<span className="la-process-connector" aria-hidden="true"><ArrowDown/></span>}</li>})}</ol>
  </div></section>;
 }

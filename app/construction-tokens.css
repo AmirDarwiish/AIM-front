@@ -108,6 +108,9 @@
  --la-hero-title-size:clamp(29px,2.6vw,40px);
  --la-service-heading-width:42rem;
  --la-whatsapp-desktop-size:60px;
+ --la-image-preview-size:42px;
+ --la-image-preview-icon:18px;
+ --la-image-preview-bg:rgba(250,248,242,.96);
  --la-hero-rule:var(--la-line);
  --la-hero-panel:var(--la-glass-gradient);
  --la-hero-panel-shadow:var(--la-glass-shadow);

@@ -2,7 +2,7 @@
 import {IMAGE_CONFIG} from '@/lib/image-config';
 import SiteImage from './site-image';
 import { useEffect, useRef, useState } from 'react';
-import { X, Play, ArrowLeft, ArrowRight, ZoomIn } from 'lucide-react';
+import { X, Play, ArrowLeft, ArrowRight, Maximize } from 'lucide-react';
 import { imageUrl, videoSource, type Project } from '@/lib/construction';
 import { galleryKeyStep, gallerySwipeStep } from '@/lib/gallery-navigation';
 import type { Lang } from '@/lib/public-api';
@@ -18,12 +18,13 @@ export default function Gallery({assets,previewAssets=assets,lang,cover=false,in
  const images=previewAssets.filter(a=>a.kind==='image'&&imageUrl(a.url));
  const en=lang==='en',current=selected===null?null:images[selected];
  const open=selected!==null;
+ const viewLabel=en?'View image':'معاينة الصورة';
  useEffect(()=>{const modal=dialog.current;if(open&&!modal?.open)modal?.showModal();else if(!open&&modal?.open)modal.close();},[open]);
  useEffect(()=>{if(!open)return;const before=document.body.style.overflow;document.body.style.overflow='hidden';return()=>{document.body.style.overflow=before}},[open]);
  function move(delta:number){if(images.length<2)return;setSelected(value=>value===null?null:(value+delta+images.length)%images.length)}
  function show(asset:Assets[number]){const index=images.findIndex(i=>i.id===asset.id&&i.url===asset.url);if(index>=0)setSelected(index)}
  return <><div className={inline?'la-inline-gallery':cover?'la-cover-gallery':'la-gallery'} data-count={assets.length}>
-  {assets.map(a=><figure key={a.id}>{a.kind==='video'&&a.url?<Video url={a.url} poster={a.posterUrl} caption={a.caption||(en?'Project video':'فيديو المشروع')} lang={lang}/>:imageUrl(a.url)?<button type="button" className="la-gallery-image" onClick={()=>show(a)} aria-label={`${en?'Enlarge':'تكبير'} ${a.caption||''}`} aria-haspopup="dialog"><SiteImage src={imageUrl(a.url)!} sizes={cover?'100vw':inline?'(max-width:760px) 90vw, 46vw':'(max-width:760px) 90vw, (max-width:980px) 46vw, 32vw'} alt={a.caption||(en?'Project photograph':'صورة المشروع')} width="1200" height="900" loading={cover?'eager':'lazy'} fetchPriority={cover?'high':undefined} decoding="async"/><ZoomIn size={22} aria-hidden="true"/></button>:null}{a.caption&&!inline&&showCaptions&&<figcaption>{a.caption}</figcaption>}</figure>)}
+  {assets.map(a=><figure key={a.id}>{a.kind==='video'&&a.url?<Video url={a.url} poster={a.posterUrl} caption={a.caption||(en?'Project video':'فيديو المشروع')} lang={lang}/>:imageUrl(a.url)?<button type="button" className="la-gallery-image" onClick={()=>show(a)} aria-label={a.caption?`${viewLabel}: ${a.caption}`:viewLabel} aria-haspopup="dialog"><SiteImage src={imageUrl(a.url)!} sizes={cover?'100vw':inline?'(max-width:760px) 90vw, 46vw':'(max-width:760px) 90vw, (max-width:980px) 46vw, 32vw'} alt={a.caption||(en?'Project photograph':'صورة المشروع')} width="1200" height="900" loading={cover?'eager':'lazy'} fetchPriority={cover?'high':undefined} decoding="async"/><span className="la-image-preview-chip" aria-hidden="true"><Maximize/><span>{viewLabel}</span></span></button>:null}{a.caption&&!inline&&showCaptions&&<figcaption>{a.caption}</figcaption>}</figure>)}
  </div><dialog ref={dialog} className="la-lightbox" dir={en?'ltr':'rtl'} aria-label={en?'Project photographs':'صور المشروع'} onCancel={()=>setSelected(null)} onClose={()=>setSelected(null)} onClick={event=>{if(event.target===event.currentTarget)setSelected(null)}} onKeyDown={event=>{const delta=galleryKeyStep(event.key,lang);if(delta&&images.length>1){event.preventDefault();event.stopPropagation();move(delta)}}}>
   <button type="button" className="la-lightbox-close" aria-label={en?'Close':'إغلاق'} onClick={()=>setSelected(null)}><X aria-hidden="true"/></button>
   {current&&<><div className="la-lightbox-stage" onTouchStart={event=>{const p=event.touches[0];touch.current=p?{x:p.clientX,y:p.clientY}:null}} onTouchEnd={event=>{const start=touch.current,p=event.changedTouches[0];touch.current=null;if(start&&p){const delta=gallerySwipeStep(p.clientX-start.x,p.clientY-start.y,lang);if(delta)move(delta)}}}>
