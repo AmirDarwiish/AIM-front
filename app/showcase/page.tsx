@@ -1,6 +1,6 @@
 import SiteImage from '@/components/construction/site-image';
 import Link from 'next/link';
-import { ArrowDownRight, ArrowUpRight, Play, ArrowDown } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Play } from 'lucide-react';
 import Header from '@/components/construction/header';
 import './showcase.css';
 
@@ -97,7 +97,6 @@ export default async function Showcase({
             </div>
             <div className="la-showcase-bottomline">
               <span>{en ? 'VISUAL DEMONSTRATION • NOT COMPANY PROJECTS' : 'معاينة بصرية • الصور ليست من أعمال الشركة'}</span>
-              <a href="#portfolio" aria-label={en?'Scroll down':'انتقل للمشاريع'}><ArrowDown size={20}/></a>
             </div>
           </div>
         </section>

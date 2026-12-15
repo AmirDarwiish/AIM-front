@@ -1,5 +1,4 @@
 import SiteImage from '@/components/construction/site-image';
-import PortfolioLink from '@/components/construction/portfolio-link';
 import { seo } from '@/lib/seo';
 import StructuredData from '@/components/construction/structured-data';
 import GuideLinks from '@/components/construction/guide-links';
@@ -29,12 +28,12 @@ export default async function Home({searchParams}:{searchParams:Promise<{lang?:s
  <div className="la-hero-copy"><div className="la-hero-text">
  <h1><span>{en?'Built with precision.':'نبني بإتقان.'}</span>{' '}<span>{en?'Made to last.':'لنترك أثرًا.'}</span></h1>
  <p>{en?'Construction and finishing, with engineering oversight from the first drawing to handover.':'مقاولات وتشطيبات بإشراف هندسي، من أول رسم لحد التسليم.'}</p>
- <div className="la-hero-actions"><Link className="la-button" href={`/projects?lang=${lang}`}>{en?'Explore our work':'استكشف أعمالنا'}</Link><PortfolioLink lang={lang} hero/></div>
+ <div className="la-hero-actions"><Link className="la-button" href={`/projects?lang=${lang}`}>{en?'Explore our work':'استكشف أعمالنا'}</Link></div>
  </div></div>
  <div className="la-hero-studio"><ProjectPhotoScene>
  <Link href={`/projects/al-amir?lang=${lang}`} className="la-photo-plane la-photo-plane-back" aria-label={en?'Explore Al Amir construction project':'شاهد مشروع الأمير'}><SiteImage src="/assets/home/al-amir-overview-enhanced.webp" quality={IMAGE_CONFIG.heroQuality} alt={en?'Elevated photograph of the Al Amir industrial site':'لقطة علوية لموقع مشروع الأمير'} sizes="(max-width:900px) 38vw, 310px" width={1448} height={1086} loading="eager"/></Link>
  <Link href={`/projects/purity?lang=${lang}`} className="la-photo-plane la-photo-plane-main" aria-label={en?'Explore Purity construction project':'شاهد مشروع بيورتي'}><SiteImage src={photo} quality={IMAGE_CONFIG.heroQuality} alt={en?'Actual aerial photograph of the Purity construction site':'صورة جوية حقيقية من موقع مشروع بيورتي أثناء التنفيذ'} sizes="(max-width:900px) 86vw, 580px" width={1868} height={842} loading="eager" fetchPriority="high"/></Link>
  <Link href={`/projects/al-amir?lang=${lang}`} className="la-photo-plane la-photo-plane-detail" aria-label={en?'View Al Amir building facade':'شاهد واجهة مشروع الأمير'}><SiteImage src="/assets/home/al-amir-facade-retouched.webp" quality={IMAGE_CONFIG.heroQuality} alt={en?'Retouched photograph of the Al Amir building facade':'صورة محسّنة لواجهة مبنى مشروع الأمير'} sizes="(max-width:900px) 36vw, 230px" width={1448} height={1086} loading="eager"/></Link>
  </ProjectPhotoScene></div>
- </div></section>}<StructuredData home={home} lang={lang}/><div id="la-home-content">{core.map(s=><HomeSection key={s.id} content={s} lang={lang} projects={projects}/>)}<HomeProcess lang={lang}/><GuideLinks lang={lang}/>{supporting.map(s=><HomeSection key={s.id} content={s} lang={lang} projects={projects}/>) }<HomeStart lang={lang}/></div></>}</main><Footer lang={lang} compactIdentity showProjectLink={false}/></div>;
+ </div></section>}<StructuredData home={home} lang={lang}/><div id="la-home-content">{core.map(s=><HomeSection key={s.id} content={s} lang={lang} projects={projects}/>)}<HomeProcess lang={lang}/><GuideLinks lang={lang}/>{supporting.map(s=><HomeSection key={s.id} content={s} lang={lang} projects={projects}/>) }<HomeStart lang={lang}/></div></>}</main><Footer lang={lang}/></div>;
 }

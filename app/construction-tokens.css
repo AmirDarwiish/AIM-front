@@ -103,6 +103,8 @@
  --la-hero-paper:var(--la-paper);
  --la-hero-detail:var(--la-home-accent);
  --la-content-max:1280px;
+ --la-page-intro-space:clamp(20px,3vw,38px);
+ --la-page-intro-title:clamp(29px,4vw,54px);
  --la-hero-display-size:clamp(41px,4.1vw,61px);
  --la-hero-side-gap:clamp(24px,3vw,48px);
  --la-hero-title-size:clamp(29px,2.6vw,40px);
