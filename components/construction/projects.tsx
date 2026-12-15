@@ -9,10 +9,12 @@ export default function Projects({
   items,
   lang,
   featured = false,
+  catalogue = false,
 }: {
   items: Project[];
   lang: Lang;
   featured?: boolean;
+  catalogue?: boolean;
 }) {
   return (
     <div className={`la-project-grid ${featured ? 'la-featured-grid' : ''}`} data-count={items.length}>
@@ -28,10 +30,10 @@ export default function Projects({
               {cover ? (
                 <SiteImage
                   src={cover}
-                  alt={project.title}
+                  alt=""
                   width="1200"
                   height="900"
-                  sizes={featured?"(max-width:760px) 85vw, 78vw":"(max-width:760px) 90vw, (max-width:1100px) 46vw, 32vw"}
+                  sizes={featured?"(max-width:760px) 85vw, (max-width:980px) 78vw, 46vw":"(max-width:760px) 90vw, (max-width:1099px) 46vw, 32vw"}
                   loading="lazy"
                   decoding="async"
                 />
@@ -50,6 +52,7 @@ export default function Projects({
             <h3>{project.title}</h3>
             {project.summary && <p className="la-project-summary">{project.summary}</p>}
             {project.location && <p>{project.location}</p>}
+            {catalogue&&<span className="la-project-catalogue-link" aria-hidden="true">{lang==='en'?'View project':'تفاصيل المشروع'}<ArrowUpRight size={18}/></span>}
             {featured&&<span className="la-project-detail-link">{lang==='en'?'View execution details':'شاهد تفاصيل التنفيذ'}<ArrowUpRight className="la-home-symbol" aria-hidden="true"/></span>}
             </div>
           </Link>
