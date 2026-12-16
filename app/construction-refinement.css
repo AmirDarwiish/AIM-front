@@ -78,22 +78,20 @@
 .la-site .la-footer-modern .la-footer-directory a:hover{color:var(--la-home-dark-accent);text-decoration-line:underline}
 .la-site .la-footer-modern .la-footer-base{grid-column:1/-1;margin-block-start:var(--la-space-8);padding-block:var(--la-space-4) calc(var(--la-space-4) + env(safe-area-inset-bottom,0px));min-height:0;border-color:var(--la-home-dark-rule);color:var(--la-home-dark-muted)}
 .la-site .la-footer-modern .la-footer-base small{direction:ltr;unicode-bidi:isolate}
-.la-site .la-footer-desktop-label{display:none}
+.la-site .la-footer-desktop-label,.la-site .la-footer-modern>.la-footer-editorial{display:none}
 @media(min-width:981px){
- .la-site .la-footer-modern{padding-top:var(--la-space-7)}
- .la-site .la-footer-modern>.la-wrap{max-inline-size:var(--la-desktop-footer-content-width);grid-template-columns:max-content minmax(0,1fr);column-gap:var(--la-space-10)}
- .la-site .la-footer-modern .la-footer-directory.has-contact{grid-template-columns:minmax(0,1fr) max-content;column-gap:var(--la-space-10)}
- .la-site .la-footer-modern .la-footer-directory>div:not(.la-footer-contact){justify-self:center;min-width:0}
- .la-site .la-footer-modern .la-footer-directory h3{margin-bottom:var(--la-space-2);font-size:var(--la-type-body)}
- .la-site .la-footer-modern .la-footer-directory>div:not(.la-footer-contact) h3{text-align:center}
- .la-site .la-footer-mobile-label{display:none}
- .la-site .la-footer-desktop-label{display:inline}
- .la-site .la-footer-modern .la-footer-directory>div:not(.la-footer-contact)>nav{grid-template-columns:repeat(2,max-content);gap:0 var(--la-space-7)}
- .la-site .la-footer-modern .la-footer-directory a{min-block-size:var(--la-desktop-footer-link-height)}
- .la-site .la-footer-modern .la-footer-contact{align-self:start;max-inline-size:var(--la-desktop-footer-contact-width)}
- .la-site .la-footer-modern .la-footer-contact>a{font-size:var(--la-type-body);padding-inline:var(--la-space-3);border:var(--la-rule-width) solid var(--la-home-dark-border);border-radius:var(--la-control-radius)}
- .la-site .la-footer-modern .la-footer-contact>a+a{margin-block-start:var(--la-space-2)}
- .la-site .la-footer-modern .la-footer-base{margin-block-start:var(--la-space-5);padding-block:var(--la-space-3)}
+ .la-site .la-footer-modern{padding-top:var(--la-space-10);border-block-start:var(--la-rule-width) solid var(--la-home-dark-border)}
+ .la-site .la-footer-modern>.la-footer-legacy-wrap{display:none}
+ .la-site .la-footer-modern>.la-footer-editorial{display:block;max-inline-size:var(--la-desktop-footer-content-width)}
+ .la-site .la-footer-sitemap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--la-layout-gap);margin-inline:auto}
+ .la-site .la-footer-sitemap>div{min-inline-size:0}
+ .la-site .la-footer-sitemap h3{margin:0 0 var(--la-space-2);color:var(--la-home-dark-ink);font-size:var(--la-type-body);font-weight:var(--la-weight-medium)}
+ .la-site .la-footer-sitemap nav{display:grid;justify-items:start}
+ .la-site .la-footer-sitemap a{display:flex;align-items:center;gap:var(--la-space-2);width:fit-content;max-width:100%;min-block-size:var(--la-desktop-footer-link-height);color:var(--la-home-dark-muted);font-size:var(--la-type-small);overflow-wrap:anywhere;line-height:var(--la-leading-small)}
+ .la-site .la-footer-sitemap a:hover{color:var(--la-home-dark-ink);text-decoration:underline;text-underline-offset:var(--la-space-1)}
+ .la-site .la-footer-sitemap a[href^="tel:"]{font-variant-numeric:tabular-nums}
+ .la-site .la-footer-signature{margin-block-start:var(--la-space-6);padding-block:var(--la-space-4) var(--la-space-3);border-block-start:var(--la-rule-width) solid var(--la-home-dark-border);font-family:Arial,sans-serif;font-weight:800;font-size:var(--la-desktop-footer-wordmark-size);letter-spacing:-.06em;line-height:1;text-align:center;white-space:nowrap;color:var(--la-home-dark-accent)}
+ .la-site .la-footer-modern .la-footer-editorial>.la-footer-base{margin-block-start:0;padding-block:var(--la-space-3);border-color:var(--la-home-dark-border)}
 }
 @media(hover:hover) and (pointer:fine){.la-site .la-project-card:hover .la-project-image{box-shadow:none;transform:none}}
 @media(max-width:980px){
