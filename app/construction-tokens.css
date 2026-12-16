@@ -89,6 +89,8 @@
  --la-surface-radius:24px;
  --la-section-gradient:radial-gradient(ellipse at 15% 80%,var(--la-coffee-200),transparent 65%),linear-gradient(135deg,#faf9f6,var(--la-coffee-100));
  --la-footer-gradient:var(--la-home-dark);
+ --la-desktop-footer-content-width:62rem;
+ --la-desktop-footer-link-height:var(--la-space-8);
  --la-card-face:var(--la-glass-gradient);
  --la-card-rest:var(--la-glass-shadow);
  --la-card-raised:var(--la-glass-hover-shadow);
