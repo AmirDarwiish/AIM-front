@@ -91,6 +91,8 @@
  --la-footer-gradient:var(--la-home-dark);
  --la-desktop-footer-content-width:68rem;
  --la-desktop-footer-wordmark-size:clamp(64px,8.5vw,128px);
+ --la-mobile-footer-wordmark-size:clamp(24px,9.1vw,82px);
+ --la-mobile-footer-legal-height:72px;
  --la-desktop-footer-link-height:var(--la-space-8);
  --la-card-face:var(--la-glass-gradient);
  --la-card-rest:var(--la-glass-shadow);
