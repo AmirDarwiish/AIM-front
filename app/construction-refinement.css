@@ -64,12 +64,20 @@
 .la-site .la-contact-panel>p{line-height:var(--la-leading-body)}
 .la-site .la-chapter-copy{border-inline-start-color:var(--la-home-accent)}
 .la-site .la-gallery>figure::before,.la-site .la-gallery>figure::after{display:none}
-.la-site .la-footer-modern{background:var(--la-footer-gradient);border-radius:0;box-shadow:none;padding-top:var(--la-space-12)}
-.la-site .la-footer-heading{padding-bottom:var(--la-space-8)}
-.la-site .la-footer-directory{border-color:var(--la-home-dark-rule);padding-block:var(--la-space-8)}
-.la-site .la-footer-directory h3{font-size:var(--la-type-small);color:var(--la-home-dark-muted)}
-.la-site .la-footer-modern .la-footer-base{border-color:var(--la-home-dark-rule);color:var(--la-home-dark-muted)}
-.la-site .la-footer-identity>p{max-width:var(--la-reading-width);color:var(--la-home-dark-muted);line-height:var(--la-leading-body)}
+/* Footer: brand, navigation and contact share one aligned desktop row. */
+.la-site .la-footer-modern{background:var(--la-footer-gradient);color:var(--la-home-dark-ink);border-radius:0;box-shadow:none;padding-top:var(--la-space-10)}
+.la-site .la-footer-modern>.la-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.5fr);column-gap:var(--la-layout-gap);align-items:start}
+.la-site .la-footer-modern .la-footer-heading{display:block;padding:0;min-width:0}
+.la-site .la-footer-modern .la-brand{margin:0;color:var(--la-home-dark-ink)}
+.la-site .la-footer-modern .la-footer-directory{border:0;padding:0;min-width:0;gap:var(--la-space-6) var(--la-layout-gap)}
+.la-site .la-footer-modern .la-footer-directory.has-contact{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr)}
+.la-site .la-footer-directory>div{min-width:0}
+.la-site .la-footer-directory h3{margin:0 0 var(--la-space-3);font-size:var(--la-type-small);font-weight:var(--la-weight-medium);color:var(--la-home-dark-accent)}
+.la-site .la-footer-directory>div:not(.la-footer-contact)>nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--la-space-5)}
+.la-site .la-footer-modern .la-footer-directory a{min-block-size:var(--la-action-height);color:var(--la-home-dark-ink);font-size:var(--la-type-small);line-height:var(--la-leading-small);text-decoration-thickness:var(--la-rule-width);text-underline-offset:var(--la-space-1)}
+.la-site .la-footer-modern .la-footer-directory a:hover{color:var(--la-home-dark-accent);text-decoration-line:underline}
+.la-site .la-footer-modern .la-footer-base{grid-column:1/-1;margin-block-start:var(--la-space-8);padding-block:var(--la-space-4) calc(var(--la-space-4) + env(safe-area-inset-bottom,0px));min-height:0;border-color:var(--la-home-dark-rule);color:var(--la-home-dark-muted)}
+.la-site .la-footer-modern .la-footer-base small{direction:ltr;unicode-bidi:isolate}
 @media(hover:hover) and (pointer:fine){.la-site .la-project-card:hover .la-project-image{box-shadow:none;transform:none}}
 @media(max-width:980px){
  .la-site .la-header .la-nav.is-open a[aria-current=page]::after{display:none}
@@ -81,7 +89,10 @@
  .la-site .la-contact-page .la-contact-panel{padding:var(--la-space-6)}
  .la-site .la-project-title{padding-block:var(--la-space-6) var(--la-space-8)}
  .la-site .la-project-index .la-project-grid{gap:var(--la-space-8)}
- .la-site .la-footer-directory.has-contact{grid-template-columns:minmax(0,1fr)}
+ .la-site .la-footer-modern{padding-top:var(--la-space-6)}
+ .la-site .la-footer-modern>.la-wrap{grid-template-columns:minmax(0,1fr);row-gap:var(--la-space-6)}
+ .la-site .la-footer-modern .la-footer-directory.has-contact{grid-template-columns:minmax(0,1fr)}
+ .la-site .la-footer-modern .la-footer-base{margin-block-start:0}
 }
 
 /* Isometric glass prism with architectural dimension lines and a legible WhatsApp mark. */
@@ -94,7 +105,7 @@
 .la-site .la-whatsapp-icon svg{display:block;width:100%;height:100%;overflow:visible}
 .la-site .la-whatsapp-float:focus-visible{outline:2px solid var(--la-whatsapp-ink);outline-offset:4px}
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.la-site .la-whatsapp-float:hover .la-whatsapp-icon{transform:translateY(-4px);filter:drop-shadow(0 16px 11px rgb(var(--la-shadow-rgb) / .24))}}
-@media(max-width:760px){.la-site{--la-whatsapp-size:74px;--la-whatsapp-offset:12px}.la-site .la-footer-base{padding-bottom:94px}}
+@media(max-width:760px){.la-site{--la-whatsapp-size:74px;--la-whatsapp-offset:12px}}
 @media(prefers-reduced-motion:reduce){.la-site .la-whatsapp-icon{transition:none}}
 
 /* A compact opening gives the page's useful content the first screen. */
