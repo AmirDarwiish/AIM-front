@@ -61,9 +61,9 @@
  --la-work-gap:32px;
  --la-work-image-ratio:16/9;
  --la-desktop-feature-width:960px;
- --la-desktop-project-grid-width:1060px;
  --la-desktop-feature-ratio:2/1;
- --la-desktop-project-ratio:16/9;
+ --la-desktop-project-ratio:21/10;
+ --la-desktop-project-image-max-height:180px;
  --la-desktop-project-type:clamp(20px,1.65vw,24px);
  --la-desktop-project-copy-inset:var(--la-space-3);
  --la-desktop-project-copy-gap:var(--la-space-2);
